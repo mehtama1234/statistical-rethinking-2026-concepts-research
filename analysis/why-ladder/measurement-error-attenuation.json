@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:sr2026-measurement-error",
+  "title": "Why Ignoring Noisy Sensors Silently Shrinks Real Relationships Toward Zero",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/17_measurement_error.r",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "ff9f67f0aafb5c2fc08a5e84472a30241824411507134b40e82511e783e97ffb"
+  },
+  "why_ladder": {
+    "what_changed": "Explicit measurement-error models treat the true quantity as a hidden variable generating the noisy observed readings rather than plugging raw noisy numbers straight into regression.",
+    "why_it_helps": "Separating sensor error from true variation restores the true underlying slope and widens uncertainty where instruments are sloppy.",
+    "why_that_matters": "Random noise in an input predictor systematically flattens estimated slopes toward zero (attenuation bias), hiding real physical or clinical effects.",
+    "fundamental_limit": "information",
+    "simple_picture": "Reading a blurry ruler makes tall and short bars look closer in height than they really are, making the link between height and weight look weaker than it truly is.",
+    "disproof_test": "If you double random measurement noise on an input column while keeping the true relationship unchanged, a naive regression slope shrinks toward zero even with infinite rows."
+  },
+  "mml": {
+    "question_and_purpose": "Does random shaking in your measuring tool just add harmless fuzz, or does it actively distort your conclusions?",
+    "everyday_words": [
+      "ruler",
+      "blur",
+      "true",
+      "flat",
+      "error"
+    ],
+    "layer_1_plain_answer": "Random blur in an input measurement does not merely add harmless fuzz. Because high readings often come from upward ruler error and low readings from downward error, the fitted trend line tilts flat toward zero. Modeling the true hidden value separately from ruler error recovers the real slope.",
+    "answer_changing_condition": "If the measurement blur is tiny compared to the true spread across subjects, naive fitting and error-aware modeling give nearly the same slope.",
+    "familiar_situation": "Comparing runner speed against age when ages are guessed roughly by eye—sloppy guesses smear the speed-versus-age curve flatter than it really is.",
+    "what_analogy_does_not_preserve": "Eye guesses can also be systematically biased, whereas the measurement-error model requires knowing or estimating the distribution of instrument error.",
+    "transfer": {
+      "unfamiliar_puzzle": "A nutrition study asks people to recall last week's sodium intake from memory and finds a surprisingly weak link to blood pressure. Why might the true effect be much stronger?",
+      "same_mechanism_note": "Noisy self-reported input measurements attenuate the naive regression slope toward zero even when sample size is huge."
+    },
+    "rubric": {
+      "strong": "Explains attenuation bias from noisy predictor measurement and recommends modeling latent true intake with a calibrated measurement-error submodel.",
+      "partial": "Notes recall is noisy without explaining the systematic downward bias on the slope.",
+      "misconception": "Assumes collecting 100,000 noisy surveys averages out input measurement bias."
+    },
+    "precise_terms": [
+      {
+        "term": "Attenuation bias (regression dilution)",
+        "plain_meaning": "Systematic flattening of an estimated slope caused by random noise in the predictor variable."
+      },
+      {
+        "term": "Latent measurement model",
+        "plain_meaning": "A generative model treating true values as unobserved variables linked to noisy readings by known sensor error."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/17_measurement_error.r: Measurement error on predictors and outcomes"
+      ],
+      "evidence_boundaries": "Covers classical random measurement error from Statistical Rethinking 2026 Lecture 17; requires calibration data or error variances to identify.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

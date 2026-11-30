@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:sr2026-bayesian-updating",
+  "title": "Why Counting Ways Data Can Happen Updates Beliefs Without Arbitrary Cutoffs",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/02_globe_tossing_updating.r",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "0fa1f1650fe33d17d9004dd3d6638d496b8fb5fe07f8d6a058806faa1263e15b"
+  },
+  "why_ladder": {
+    "what_changed": "Bayesian updating multiplies prior plausibility by the exact count of ways each hypothesis could produce the observed sample, then renormalizes.",
+    "why_it_helps": "Every new observation updates the full plausibility curve sequentially without losing uncertainty or collapsing small samples into fragile yes-or-no thresholds.",
+    "why_that_matters": "With small sample support, single point estimates hide how many competing explanations remain nearly equally consistent with the evidence.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Counting how many paths through a branching garden lead to the exact pebbles you drew from a bag, and weighting each bag hypothesis by its share of valid paths.",
+    "disproof_test": "If your prior assigns literal zero plausibility to the true state of nature, no finite amount of new evidence can ever revive it because zero times anything stays zero."
+  },
+  "mml": {
+    "question_and_purpose": "How should your confidence change when you only get to see a tiny handful of clues?",
+    "everyday_words": [
+      "clue",
+      "count",
+      "path",
+      "share",
+      "zero"
+    ],
+    "layer_1_plain_answer": "List every explanation that could have produced your clues and count how many ways each one matches what you saw. Multiply each explanation's old share by its new path count and rescale so shares add to one. With few clues, many explanations keep real share; as clues pile up, the truth narrows cleanly.",
+    "answer_changing_condition": "If you start by giving the true explanation a literal zero share, no number of future clues can ever bring it back.",
+    "familiar_situation": "Eliminating suspects in a board game by counting how many card deals are still consistent with every clue revealed so far.",
+    "what_analogy_does_not_preserve": "Board-game clues are deterministic yes/no eliminations, whereas real statistical observations leave noisy hypotheses with small positive weights rather than instant elimination.",
+    "transfer": {
+      "unfamiliar_puzzle": "A factory tests 3 microchips from a new vendor and all 3 pass. Why should the quality team keep a wide uncertainty curve instead of declaring a 100% defect-free process?",
+      "same_mechanism_note": "Three passing chips are consistent with many imperfect defect rates, so counting compatible ways preserves honest uncertainty."
+    },
+    "rubric": {
+      "strong": "Updates a full plausibility curve over defect rates, showing that 3 passes rules out 100% failure while still giving substantial plausibility to 10%–30% defect rates.",
+      "partial": "Says 3 samples is too small without showing how plausibility shifts smoothly across candidate rates.",
+      "misconception": "Takes 3/3 passes as proof that the true defect rate is 0%."
+    },
+    "precise_terms": [
+      {
+        "term": "Posterior distribution",
+        "plain_meaning": "The updated plausibility share across all candidate explanations after counting the observed clues."
+      },
+      {
+        "term": "Prior plausibility",
+        "plain_meaning": "The starting share assigned to each explanation before seeing the new sample."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/02_globe_tossing_updating.r: Sequential globe-tossing posterior updating"
+      ],
+      "evidence_boundaries": "Covers discrete and conjugate sequential updating from Statistical Rethinking 2026 Lecture 2.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

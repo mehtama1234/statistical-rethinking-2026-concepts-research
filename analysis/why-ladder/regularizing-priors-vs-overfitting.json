@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:sr2026-overfitting-regularization",
+  "title": "Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/07_overfitting_animations.r",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "0ed2bb4be22b60db827426c52664b871b1472c097b1b1a65a262b71dbcffa1c1"
+  },
+  "why_ladder": {
+    "what_changed": "Regularizing priors concentrate starting plausibility around modest effect sizes instead of flat infinite ranges, evaluated by out-of-sample predictive score.",
+    "why_it_helps": "Skeptical priors require strong evidence before accepting extreme slopes, preventing flexible models from bending wildly to chase random noise in the training sample.",
+    "why_that_matters": "In-sample fit always improves when you add extra terms, so without regularization and out-of-sample checks a model learns noise that hurts future predictions.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Holding a flexible wire gently with a slight spring tension so it bends along the real curve of nails without kinking wildly around every stray wobble.",
+    "disproof_test": "If the skeptical prior is far narrower than the true effect size and data is scarce, it underfits real signal and increases out-of-sample error."
+  },
+  "mml": {
+    "question_and_purpose": "Why does a curve that passes through every single past data point usually predict the future poorly?",
+    "everyday_words": [
+      "wiggle",
+      "past",
+      "future",
+      "skeptical",
+      "noise"
+    ],
+    "layer_1_plain_answer": "Every dataset mixes real patterns with random noise. A wildly flexible curve can wiggle through every past point by memorizing that noise, which ruins its future guesses. Starting with a skeptical belief that favors modest slopes stops the curve from chasing random wiggles.",
+    "answer_changing_condition": "If the skeptical belief is too tight when a huge real effect exists, it can flatten real signal until enough data arrives.",
+    "familiar_situation": "Ignoring a single abnormally cold Tuesday when packing for a week-long trip instead of rewriting your entire seasonal wardrobe around it.",
+    "what_analogy_does_not_preserve": "Packing is a single human judgment, whereas regularizing priors mathematically damp every slope continuously and automatically yield to strong data.",
+    "transfer": {
+      "unfamiliar_puzzle": "A startup fits a 12-feature pricing formula to 18 past deals and gets 99% past accuracy, then loses money on the next 10 deals. What happened and what fixes it?",
+      "same_mechanism_note": "Too many free slopes on scarce samples memorize deal noise; skeptical priors and out-of-sample scoring curb variance."
+    },
+    "rubric": {
+      "strong": "Identifies noise memorization from small sample support and recommends skeptical regularizing priors plus out-of-sample validation.",
+      "partial": "Says 12 features is too many without linking to out-of-sample predictive error or regularizing priors.",
+      "misconception": "Uses the 99% past accuracy as proof that the pricing formula is ready for deployment."
+    },
+    "precise_terms": [
+      {
+        "term": "Regularizing prior",
+        "plain_meaning": "A skeptical starting distribution centered near zero that damps extreme noise-driven slopes."
+      },
+      {
+        "term": "Out-of-sample deviance (PSIS/WAIC)",
+        "plain_meaning": "An estimate of how well a model predicts fresh unseen observations rather than the training sample."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/07_overfitting_animations.r: In-sample vs out-of-sample deviance"
+      ],
+      "evidence_boundaries": "Covers predictive overfitting and regularization from Statistical Rethinking 2026 Lecture 7; predictive accuracy does not by itself identify causal effects.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

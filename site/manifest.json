@@ -1,0 +1,14 @@
+{
+  "files": {
+    "experiments.html": "613078110f84ac3e8dcf40a470de5855dc95c30d4404f609d480d8b213430dd2",
+    "index.html": "7d94a1855fbacc64324e9ecf53726a4951e0f9a1ab4420ebd87b30b679991850",
+    "packet-fork-pipe-collider-confounds.html": "416ef8c71d45706df5b632d13ad1c137f0918a82cfdbc7e9f8973232beb5c3c6",
+    "packet-garden-of-forking-data-updating.html": "5246626310a3d1a1d97a8aee491d95d4bcbabb7bf7f158ded35ded4fb815dbe1",
+    "packet-measurement-error-attenuation.html": "d9f4d1bb4ba0089d0d87173033455746c2e24f6298318b6657e1203642433953",
+    "packet-missing-data-generative-imputation.html": "d2eb4891b795a6f6e52271191d2f316c4fea0acf35faafdc9067e4371a27ad16",
+    "packet-partial-pooling-multilevel-shrinkage.html": "bc0b14dbc4bcf108dfc8d9a290246cc6980b19a618ac4a74ea618f34706d19d3",
+    "packet-regularizing-priors-vs-overfitting.html": "e3c25af5da178d57ab02b5fd60743d48d722def4dd9038d224c8779b3da6d4bf",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
+    "sources.html": "ca61cddd7ed52451fe5d3bf844b976406aa27e434b57b58527683e969784a559"
+  }
+}

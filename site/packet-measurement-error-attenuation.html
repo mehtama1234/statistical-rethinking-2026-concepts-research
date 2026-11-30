@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Ignoring Noisy Sensors Silently Shrinks Real Relationships Toward Zero — Statistical Rethinking 2026</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Statistical Rethinking 2026</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:sr2026-measurement-error · information</div>
+      <h1>Why Ignoring Noisy Sensors Silently Shrinks Real Relationships Toward Zero</h1>
+      <p class="sd-lead">Does random shaking in your measuring tool just add harmless fuzz, or does it actively distort your conclusions?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> ruler, blur, true, flat, error</p>
+        <p>Random blur in an input measurement does not merely add harmless fuzz. Because high readings often come from upward ruler error and low readings from downward error, the fitted trend line tilts flat toward zero. Modeling the true hidden value separately from ruler error recovers the real slope.</p>
+        <p><strong>What flips the answer:</strong> If the measurement blur is tiny compared to the true spread across subjects, naive fitting and error-aware modeling give nearly the same slope.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Explicit measurement-error models treat the true quantity as a hidden variable generating the noisy observed readings rather than plugging raw noisy numbers straight into regression.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Separating sensor error from true variation restores the true underlying slope and widens uncertainty where instruments are sloppy.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Random noise in an input predictor systematically flattens estimated slopes toward zero (attenuation bias), hiding real physical or clinical effects.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Reading a blurry ruler makes tall and short bars look closer in height than they really are, making the link between height and weight look weaker than it truly is.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If you double random measurement noise on an input column while keeping the true relationship unchanged, a naive regression slope shrinks toward zero even with infinite rows.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Comparing runner speed against age when ages are guessed roughly by eye—sloppy guesses smear the speed-versus-age curve flatter than it really is.</p>
+        <p><strong>What the analogy does not preserve:</strong> Eye guesses can also be systematically biased, whereas the measurement-error model requires knowing or estimating the distribution of instrument error.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A nutrition study asks people to recall last week&#x27;s sodium intake from memory and finds a surprisingly weak link to blood pressure. Why might the true effect be much stronger?</p>
+        <p><strong>Same mechanism:</strong> Noisy self-reported input measurements attenuate the naive regression slope toward zero even when sample size is huge.</p>
+        <p><strong>Strong answer:</strong> Explains attenuation bias from noisy predictor measurement and recommends modeling latent true intake with a calibrated measurement-error submodel.</p>
+        <p><strong>Partial answer:</strong> Notes recall is noisy without explaining the systematic downward bias on the slope.</p>
+        <p><strong>Misconception:</strong> Assumes collecting 100,000 noisy surveys averages out input measurement bias.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Attenuation bias (regression dilution)</strong></td><td>Systematic flattening of an estimated slope caused by random noise in the predictor variable.</td></tr><tr><td><strong>Latent measurement model</strong></td><td>A generative model treating true values as unobserved variables linked to noisy readings by known sensor error.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/17_measurement_error.r</code> (SHA-256: <code>ff9f67f0aafb5c2f...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers classical random measurement error from Statistical Rethinking 2026 Lecture 17; requires calibration data or error variances to identify.</p>
+        <ul><li><code>raw-material/sources/17_measurement_error.r: Measurement error on predictors and outcomes</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Richard McElreath: Statistical Rethinking (2026 Edition)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

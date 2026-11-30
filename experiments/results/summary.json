@@ -1,0 +1,67 @@
+{
+  "experiments": [
+    {
+      "id": "collider_bias",
+      "title": "Experiment 1: Conditioning on a Collider Creates Fake Negative Correlation",
+      "limit": "information",
+      "finding": "In the full population, Talent and Luck have correlation r=-0.031. Filtering on Selected (T+L>1.5) manufactures a fake correlation of r=-0.695.",
+      "chart_title": "Absolute Correlation |r(Talent, Luck)| Before vs After Collider Filter",
+      "bars": [
+        {
+          "label": "Full population (true)",
+          "value": 0.031,
+          "display": "r = -0.031",
+          "highlight": true
+        },
+        {
+          "label": "Selected only (collider)",
+          "value": 0.695,
+          "display": "r = -0.695",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "partial_pooling",
+      "title": "Experiment 2: Partial Pooling Cuts Small-Group Estimation Error",
+      "limit": "sample_support",
+      "finding": "Across 20 small groups (n=5 each), partial pooling cuts MSE from 0.0489 (raw isolated averages) to 0.0143 (3.41x lower error).",
+      "chart_title": "Mean Squared Error Across 20 Small Groups (lower is better)",
+      "bars": [
+        {
+          "label": "No pooling (raw group rate)",
+          "value": 0.0489,
+          "display": "MSE = 0.0489",
+          "highlight": false
+        },
+        {
+          "label": "Partial pooling (shrunk)",
+          "value": 0.0143,
+          "display": "MSE = 0.0143",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "attenuation_bias",
+      "title": "Experiment 3: Predictor Measurement Noise Halves the Estimated Slope",
+      "limit": "information",
+      "finding": "True slope is 2.00 (clean estimate 2.00). Adding random noise (sd=1) to the predictor flattens the naive OLS slope to 0.99 despite 3,000 rows.",
+      "chart_title": "Estimated Slope (true slope = 2.00)",
+      "bars": [
+        {
+          "label": "Clean predictor (true)",
+          "value": 2.0,
+          "display": "slope = 2.00",
+          "highlight": true
+        },
+        {
+          "label": "Noisy predictor (attenuated)",
+          "value": 0.99,
+          "display": "slope = 0.99",
+          "highlight": false
+        }
+      ]
+    }
+  ]
+}

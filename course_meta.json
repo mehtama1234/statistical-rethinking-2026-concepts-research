@@ -1,0 +1,10 @@
+{
+  "title": "Richard McElreath: Statistical Rethinking (2026 Edition)",
+  "short_title": "Statistical Rethinking 2026",
+  "institution": "Max Planck Institute (MPI-EVA)",
+  "term": "2026 Edition (Jan\u2013Mar 2026)",
+  "official_url": "https://github.com/rmcelreath/stat_rethinking_2026",
+  "hero_question": "Why does throwing every measured variable into a regression often create false causes?",
+  "hero_answer": "Data never tells you which arrows point which way: causal graphs decide what to condition on, partial pooling prevents small-group noise, and Bayesian updating preserves uncertainty.",
+  "source_count": 48
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise — Statistical Rethinking 2026</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Statistical Rethinking 2026</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:sr2026-overfitting-regularization · sample_support</div>
+      <h1>Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise</h1>
+      <p class="sd-lead">Why does a curve that passes through every single past data point usually predict the future poorly?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> wiggle, past, future, skeptical, noise</p>
+        <p>Every dataset mixes real patterns with random noise. A wildly flexible curve can wiggle through every past point by memorizing that noise, which ruins its future guesses. Starting with a skeptical belief that favors modest slopes stops the curve from chasing random wiggles.</p>
+        <p><strong>What flips the answer:</strong> If the skeptical belief is too tight when a huge real effect exists, it can flatten real signal until enough data arrives.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Regularizing priors concentrate starting plausibility around modest effect sizes instead of flat infinite ranges, evaluated by out-of-sample predictive score.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Skeptical priors require strong evidence before accepting extreme slopes, preventing flexible models from bending wildly to chase random noise in the training sample.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (sample_support)</div><p>In-sample fit always improves when you add extra terms, so without regularization and out-of-sample checks a model learns noise that hurts future predictions.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Holding a flexible wire gently with a slight spring tension so it bends along the real curve of nails without kinking wildly around every stray wobble.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If the skeptical prior is far narrower than the true effect size and data is scarce, it underfits real signal and increases out-of-sample error.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Ignoring a single abnormally cold Tuesday when packing for a week-long trip instead of rewriting your entire seasonal wardrobe around it.</p>
+        <p><strong>What the analogy does not preserve:</strong> Packing is a single human judgment, whereas regularizing priors mathematically damp every slope continuously and automatically yield to strong data.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A startup fits a 12-feature pricing formula to 18 past deals and gets 99% past accuracy, then loses money on the next 10 deals. What happened and what fixes it?</p>
+        <p><strong>Same mechanism:</strong> Too many free slopes on scarce samples memorize deal noise; skeptical priors and out-of-sample scoring curb variance.</p>
+        <p><strong>Strong answer:</strong> Identifies noise memorization from small sample support and recommends skeptical regularizing priors plus out-of-sample validation.</p>
+        <p><strong>Partial answer:</strong> Says 12 features is too many without linking to out-of-sample predictive error or regularizing priors.</p>
+        <p><strong>Misconception:</strong> Uses the 99% past accuracy as proof that the pricing formula is ready for deployment.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Regularizing prior</strong></td><td>A skeptical starting distribution centered near zero that damps extreme noise-driven slopes.</td></tr><tr><td><strong>Out-of-sample deviance (PSIS/WAIC)</strong></td><td>An estimate of how well a model predicts fresh unseen observations rather than the training sample.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/07_overfitting_animations.r</code> (SHA-256: <code>0ed2bb4be22b60db...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers predictive overfitting and regularization from Statistical Rethinking 2026 Lecture 7; predictive accuracy does not by itself identify causal effects.</p>
+        <ul><li><code>raw-material/sources/07_overfitting_animations.r: In-sample vs out-of-sample deviance</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Richard McElreath: Statistical Rethinking (2026 Edition)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
