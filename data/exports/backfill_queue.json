@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-01T00:23:16+00:00",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "statistical-rethinking-2026-concepts-research",
+  "files_scanned": 9,
+  "new_files": 9,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 2,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "analysis",
+        "raw-material"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "analysis",
+      "file_count": 7,
+      "new_or_changed": 7,
+      "total_kb": 25.6,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/fork-pipe-collider-confounds.md",
+        "analysis/why-ladder/garden-of-forking-data-updating.md",
+        "analysis/why-ladder/measurement-error-attenuation.md",
+        "analysis/why-ladder/missing-data-generative-imputation.md"
+      ],
+      "all_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/fork-pipe-collider-confounds.md",
+        "analysis/why-ladder/garden-of-forking-data-updating.md",
+        "analysis/why-ladder/measurement-error-attenuation.md",
+        "analysis/why-ladder/missing-data-generative-imputation.md",
+        "analysis/why-ladder/partial-pooling-multilevel-shrinkage.md",
+        "analysis/why-ladder/regularizing-priors-vs-overfitting.md"
+      ]
+    },
+    {
+      "cluster": "raw-material",
+      "file_count": 2,
+      "new_or_changed": 2,
+      "total_kb": 7.8,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/sources/README.md",
+        "raw-material/sources/stat-rethinking-2026-readme.md"
+      ],
+      "all_files": [
+        "raw-material/sources/README.md",
+        "raw-material/sources/stat-rethinking-2026-readme.md"
+      ]
+    }
+  ]
+}
