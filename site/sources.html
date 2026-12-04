@@ -1,54 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — Statistical Rethinking 2026</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Statistical Rethinking 2026</title>
+<link rel="stylesheet" href="sd-kit/site.css">
+<noscript><style>.sd-cu__btn { display: none; }</style></noscript>
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">Statistical Rethinking 2026</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://github.com/rmcelreath/stat_rethinking_2026">https://github.com/rmcelreath/stat_rethinking_2026</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:sr2026-elemental-confounds</td><td><code>raw-material/sources/05_elemental_confounds.r</code></td><td><code>ad6140c05f9d2348...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-bayesian-updating</td><td><code>raw-material/sources/02_globe_tossing_updating.r</code></td><td><code>0fa1f1650fe33d17...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-measurement-error</td><td><code>raw-material/sources/17_measurement_error.r</code></td><td><code>ff9f67f0aafb5c2f...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-missing-data-imputation</td><td><code>raw-material/sources/18_missing_data.r</code></td><td><code>7ea5ea3c648ed99a...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-partial-pooling</td><td><code>raw-material/sources/12_intro_multilevel_models.r</code></td><td><code>ad6d208a25954276...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-overfitting-regularization</td><td><code>raw-material/sources/07_overfitting_animations.r</code></td><td><code>0ed2bb4be22b60db...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>Richard McElreath: Statistical Rethinking (2026 Edition)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">Statistical Rethinking 2026</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: Statistical Rethinking 2026, lectures and their R code.</p><section aria-label="Notes"><ul class="sx-notes"><li>Lecture numbers follow the numbering of the R code. In 2026 the course was split into a beginner and an experienced section, so its weeks do not match these numbers one to one.</li><li>The units are our grouping of neighbouring lectures; the course itself does not name them.</li><li>Three numbers (the collider, the noisy ruler and the pooling error) come from a short re-run of the lecture's idea, not from the lecture's own printed output.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li><li>The limit for the counts, yes/no and ranks unit is our reading only.</li><li>The material is the lecture R code and short concept notes, not the lectures themselves.</li></ul></section><section aria-label="Counting and updating"><h2 class="sx-h2">Unit 1 · Counting and updating</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Counting and updating</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>The garden of forking data: counting ways: Marbles in the bag</td><td>4 marbles</td><td>Our reading</td><td>raw-material/sources/02_garden_animation.r</td><td>possibilities = c(0,0,0,1), (02_garden_animation.r: each guess lists four marbles)</td></tr>
+<tr><td>The garden of forking data: counting ways: Draws seen</td><td>3 draws</td><td>Our reading</td><td>raw-material/sources/02_garden_animation.r</td><td>dat &lt;- c(1,0,1) (02_garden_animation.r: data is a run of three)</td></tr>
+<tr><td>The garden of forking data: counting ways: Ways for guess A, one marble of kind 1</td><td>3 ways</td><td>Our reading</td><td>raw-material/sources/02_garden_animation.r</td><td>possibilities = c(0,0,0,1), (1 x 3 x 1, worked from the script's settings; the script prints no count)</td></tr>
+<tr><td>The garden of forking data: counting ways: Ways for guess B, three marbles of kind 1</td><td>9 ways</td><td>Our reading</td><td>raw-material/sources/02_garden_animation.r</td><td>poss &lt;- c(0,1,1,1) (3 x 1 x 3, worked from the script's settings; the script prints no count)</td></tr>
+<tr><td>Update after every observation: Tosses in the example sample</td><td>9 tosses</td><td>Our reading</td><td>raw-material/sources/02_predictive_simulation.r</td><td>N &lt;- W + L (02_predictive_simulation.r: W L W W W L W L W)</td></tr>
+<tr><td>Update after every observation: Water</td><td>6 tosses</td><td>From the lecture code</td><td>raw-material/sources/02_predictive_simulation.r</td><td>W &lt;- 6</td></tr>
+<tr><td>Update after every observation: Land</td><td>3 tosses</td><td>From the lecture code</td><td>raw-material/sources/02_predictive_simulation.r</td><td>L &lt;- 3</td></tr>
+<tr><td>Update after every observation: Water weight before any toss (a)</td><td>1</td><td>From the lecture code</td><td>raw-material/sources/02_globe_tossing_updating.r</td><td>a &lt;- 1 (02_globe_tossing_updating.r: a &lt;- 1)</td></tr>
+<tr><td>Update after every observation: Land weight before any toss (b)</td><td>1</td><td>From the lecture code</td><td>raw-material/sources/02_globe_tossing_updating.r</td><td>b &lt;- 1 (02_globe_tossing_updating.r: b &lt;- 1)</td></tr>
+<tr><td>Update after every observation: Water weight after nine tosses (a)</td><td>7</td><td>Our reading</td><td>raw-material/sources/02_predictive_simulation.r</td><td>a &lt;- 1 + W #alpha of posterior (02_predictive_simulation.r: a &lt;- 1 + W)</td></tr>
+<tr><td>Update after every observation: Land weight after nine tosses (b)</td><td>4</td><td>Our reading</td><td>raw-material/sources/02_predictive_simulation.r</td><td>b &lt;- 1 + L #beta of posterior (02_predictive_simulation.r: b &lt;- 1 + L)</td></tr>
+<tr><td>Simulate before you trust a model: Posterior weight for water (a)</td><td>7</td><td>Our reading</td><td>raw-material/sources/02_predictive_simulation.r</td><td>a &lt;- 1 + W #alpha of posterior (02_predictive_simulation.r: a &lt;- 1 + W)</td></tr>
+<tr><td>Simulate before you trust a model: Posterior weight for land (b)</td><td>4</td><td>Our reading</td><td>raw-material/sources/02_predictive_simulation.r</td><td>b &lt;- 1 + L #beta of posterior (02_predictive_simulation.r: b &lt;- 1 + L)</td></tr>
+<tr><td>Simulate before you trust a model: Tosses in each fake sample</td><td>9 tosses</td><td>From the lecture code</td><td>raw-material/sources/02_predictive_simulation.r</td><td>w &lt;- rbinom(1,size=9,prob=p) (rbinom(1, size=9, ...))</td></tr>
+<tr><td>Simulate before you trust a model: Fake samples drawn in the animation</td><td>500 samples</td><td>From the lecture code</td><td>raw-material/sources/02_predictive_simulation.r</td><td>n_frames &lt;- 500 (n_frames &lt;- 500)</td></tr>
+<tr><td>Simulate before you trust a model: Count of fake samples for each water total, 0 to 9</td><td>Not stated</td><td>From the lecture code</td><td></td><td> (The script tallies it but prints no numbers)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Causal graphs and confounds"><h2 class="sx-h2">Unit 2 · Causal graphs and confounds</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Causal graphs and confounds</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Fork and pipe: what to control for: People in each simulation</td><td>1,000 people</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>n &lt;- 1000 (05_elemental_confounds.r: n &lt;- 1000)</td></tr>
+<tr><td>Fork and pipe: what to control for: Share where the middle or shared variable Z is 1</td><td>0.5</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>Z &lt;- rbern( n , 0.5 ) (Z &lt;- rbern(n, 0.5) in the fork)</td></tr>
+<tr><td>Fork and pipe: what to control for: Chance X is 1 when the fork's Z is 1</td><td>0.9</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>(1-Z)*0.1 + Z*0.9 ((1-Z)*0.1 + Z*0.9)</td></tr>
+<tr><td>Fork and pipe: what to control for: Chance X is 1 when the fork's Z is 0</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>X &lt;- rbern( n , (1-Z)*0.1 + Z*0.9 )</td></tr>
+<tr><td>Fork and pipe: what to control for: Chance Y is 1 when Z is 1 (fork and pipe)</td><td>0.9</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>Y &lt;- rbern( n , (1-Z)*0.1 + Z*0.9 )</td></tr>
+<tr><td>Fork and pipe: what to control for: Chance Y is 1 when Z is 0 (fork and pipe)</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>Y &lt;- rbern( n , (1-Z)*0.1 + Z*0.9 )</td></tr>
+<tr><td>Collider: choosing by a shared effect invents a link: Correlation of talent and luck, everyone</td><td>-0.031</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Talent and Luck have correlation r=-0.031 (experiments/results/summary.json)</td></tr>
+<tr><td>Collider: choosing by a shared effect invents a link: Correlation of talent and luck, selected only</td><td>-0.695</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>manufactures a fake correlation of r=-0.695 (experiments/results/summary.json)</td></tr>
+<tr><td>Collider: choosing by a shared effect invents a link: Selection rule in the re-run: talent plus luck above</td><td>1.5 score</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Filtering on Selected (T+L&gt;1.5) (experiments/results/summary.json)</td></tr>
+<tr><td>Collider: choosing by a shared effect invents a link: Grant proposals in the lecture's version</td><td>200 proposals</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>N &lt;- 200 (05_elemental_confounds.r: N &lt;- 200)</td></tr>
+<tr><td>Collider: choosing by a shared effect invents a link: Share kept in the lecture's version</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/05_elemental_confounds.r</td><td>p &lt;- 0.1 # proportion to select (p &lt;- 0.1, the top 10%)</td></tr>
+<tr><td>Bad controls: four traps: Simulated studies per trap</td><td>10,000 studies</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>sim &lt;- mcreplicate( 1e4 , f(bZY=0) , mc.cores=8 ) (mcreplicate(1e4, ...))</td></tr>
+<tr><td>Bad controls: four traps: People per simulated study</td><td>100 people</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>f &lt;- function(n=100,bXZ=1,bZY=1) { (n=100 (50 for the precision parasite))</td></tr>
+<tr><td>Bad controls: four traps: People per study, precision parasite</td><td>50 people</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>sim &lt;- mcreplicate( 1e4 , f(n=50) , mc.cores=8 )</td></tr>
+<tr><td>Bad controls: four traps: True effect of X on Y, after-treatment trap</td><td>0</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>bZY=0 (bZY=0)</td></tr>
+<tr><td>Bad controls: four traps: True effect of X on Y, bias amplifier</td><td>0</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>bXY=0 (bXY=0)</td></tr>
+<tr><td>Bad controls: four traps: True effect of X on Y, case-control and parasite</td><td>1</td><td>From the lecture code</td><td>raw-material/sources/06_simulations_bad_controls.r</td><td>bXY=1 (bXY=1)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Overfitting, priors and sampling"><h2 class="sx-h2">Unit 3 · Overfitting, priors and sampling</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Overfitting, priors and sampling</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Fit is not prediction: Species in the brain and body data</td><td>7 species</td><td>Our reading</td><td>raw-material/sources/07_overfitting_animations.r</td><td>brainvolcc &lt;- c( 438 , 452 , 612, 521, 752, 871, 1350 ) (07_overfitting_animations.r: sppnames)</td></tr>
+<tr><td>Fit is not prediction: Polynomial terms tried</td><td>6 terms</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>nterms &lt;- 6 (one to six)</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 1 term</td><td>258.4789</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>258.4789 , 212.3881 , (synthetic scores table, degree 1, out)</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 2 terms</td><td>214.4751</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>214.4751 , 160.2875 ,</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 3 terms</td><td>235.6202</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>235.6202 , 142.0885 ,</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 4 terms</td><td>249.3383</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>249.3383 , 127.7217 ,</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 5 terms</td><td>326.4922</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>326.4922 , 124.8697 ,</td></tr>
+<tr><td>Fit is not prediction: Prediction error on new data, 6 terms</td><td>1,315.365</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>1315.365 , 124.6889</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 1 term</td><td>212.3881</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>258.4789 , 212.3881 , (same table, in)</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 2 terms</td><td>160.2875</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>214.4751 , 160.2875 ,</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 3 terms</td><td>142.0885</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>235.6202 , 142.0885 ,</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 4 terms</td><td>127.7217</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>249.3383 , 127.7217 ,</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 5 terms</td><td>124.8697</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>326.4922 , 124.8697 ,</td></tr>
+<tr><td>Fit is not prediction: Error on the data it saw, 6 terms</td><td>124.6889</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>1315.365 , 124.6889</td></tr>
+<tr><td>Skeptical priors hold the curve back: Prior width on the slopes, flat setting</td><td>10 width</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>b ~ dnorm( 0 , 10 ), (b ~ dnorm(0, 10))</td></tr>
+<tr><td>Skeptical priors hold the curve back: Prior width on the slopes, regularized setting</td><td>0.1 width</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>flist[[4]] &lt;- b ~ dnorm(0,0.1) (b ~ dnorm(0, 0.1))</td></tr>
+<tr><td>Skeptical priors hold the curve back: Prediction error on new data, six terms, width 1</td><td>476.5134</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>476.5134 , 129.2839 # x (table labelled dnorm(0,1))</td></tr>
+<tr><td>Skeptical priors hold the curve back: Prediction error on new data, six terms, width 0.5</td><td>350.5387</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>350.5387 , 140.6424 # x (table labelled dnorm(0,0.5))</td></tr>
+<tr><td>Skeptical priors hold the curve back: Prediction error on new data, six terms, width 0.1</td><td>279.0085</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>279.0085 , 226.4686 # x (table labelled dnorm(0,0.1))</td></tr>
+<tr><td>Skeptical priors hold the curve back: Error on the data it saw, six terms, width 1</td><td>129.2839</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>476.5134 , 129.2839 # x</td></tr>
+<tr><td>Skeptical priors hold the curve back: Error on the data it saw, six terms, width 0.5</td><td>140.6424</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>350.5387 , 140.6424 # x</td></tr>
+<tr><td>Skeptical priors hold the curve back: Error on the data it saw, six terms, width 0.1</td><td>226.4686</td><td>From the lecture code</td><td>raw-material/sources/07_overfitting_animations.r</td><td>279.0085 , 226.4686 # x</td></tr>
+<tr><td>Sampling by walking: Islands</td><td>10 islands</td><td>From the lecture code</td><td>raw-material/sources/08_MCMC.r</td><td>if ( proposal &gt; 10 ) proposal &lt;- 1 (08_MCMC.r: positions 1 to 10)</td></tr>
+<tr><td>Sampling by walking: Weeks walked</td><td>100,000 weeks</td><td>From the lecture code</td><td>raw-material/sources/08_MCMC.r</td><td>num_weeks &lt;- 1e5 (num_weeks &lt;- 1e5)</td></tr>
+<tr><td>Sampling by walking: Starting island</td><td>10 island</td><td>From the lecture code</td><td>raw-material/sources/08_MCMC.r</td><td>current &lt;- 10 (current &lt;- 10)</td></tr>
+<tr><td>Sampling by walking: Chance of moving to the proposed island</td><td>Not stated</td><td>From the lecture code</td><td></td><td> (proposal divided by current; it depends on the two islands, so it is not one number)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Counts, yes/no and ranks"><h2 class="sx-h2">Unit 4 · Counts, yes/no and ranks</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Counts, yes/no and ranks</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Yes or no outcomes and the path through a department: Applicants in the simulation</td><td>1,000 applicants</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>N &lt;- 1000 (09_binomial_GLMs.r: N &lt;- 1000)</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Group 1 applying to department 2</td><td>0.3</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>D &lt;- rbern( N , ifelse( G==1 , 0.3 , 0.8 ) ) + 1 (rbern(N, ifelse(G==1, 0.3, 0.8)))</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Group 2 applying to department 2</td><td>0.8</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>D &lt;- rbern( N , ifelse( G==1 , 0.3 , 0.8 ) ) + 1</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Acceptance in department 1, group 1</td><td>0.05</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>accept_rate &lt;- matrix( c(0.05,0.2,0.1,0.3) , nrow=2 ) (accept_rate matrix, the second one in the script)</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Acceptance in department 1, group 2</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>accept_rate &lt;- matrix( c(0.05,0.2,0.1,0.3) , nrow=2 )</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Acceptance in department 2, group 1</td><td>0.2</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>accept_rate &lt;- matrix( c(0.05,0.2,0.1,0.3) , nrow=2 )</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Acceptance in department 2, group 2</td><td>0.3</td><td>From the lecture code</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>accept_rate &lt;- matrix( c(0.05,0.2,0.1,0.3) , nrow=2 )</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Overall acceptance, group 1</td><td>0.095</td><td>Our reading</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>lines 156-159 (0.7 x 0.05 + 0.3 x 0.2)</td></tr>
+<tr><td>Yes or no outcomes and the path through a department: Overall acceptance, group 2</td><td>0.26</td><td>Our reading</td><td>raw-material/sources/09_binomial_GLMs.r</td><td>lines 156-159 (0.2 x 0.1 + 0.8 x 0.3)</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Applicants</td><td>2,000 applicants</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>N &lt;- 2000 (A10_sensitivity.R: N &lt;- 2000)</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Share of applicants of high ability</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>u &lt;- rbern(N,0.1) (u &lt;- rbern(N, 0.1))</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Group 2 applying to department 2</td><td>0.75</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>D &lt;- rbern( N , ifelse( G==1 , u*1 , 0.75 ) ) + 1 (ifelse(G==1, u*1, 0.75))</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Acceptance, high ability, group 1</td><td>0.3</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>p_u1 &lt;- matrix( c(0.3,0.3,0.5,0.5) , nrow=2 ) (p_u1 matrix)</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Acceptance, high ability, group 2</td><td>0.5</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>p_u1 &lt;- matrix( c(0.3,0.3,0.5,0.5) , nrow=2 )</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Acceptance, ordinary ability, group 1</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>p_u0 &lt;- matrix( c(0.1,0.1,0.1,0.3) , nrow=2 ) (p_u0 matrix)</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Acceptance, ordinary ability, group 2, department 2</td><td>0.3</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>p_u0 &lt;- matrix( c(0.1,0.1,0.1,0.3) , nrow=2 )</td></tr>
+<tr><td>An unmeasured cause hides the direct effect: Acceptance, ordinary ability, group 2, department 1</td><td>0.1</td><td>From the lecture code</td><td>raw-material/sources/A10_sensitivity.R</td><td>p_u0 &lt;- matrix( c(0.1,0.1,0.1,0.3) , nrow=2 )</td></tr>
+<tr><td>Counts need their own model: the Poisson: Contact groups in the tools model</td><td>2 groups</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>d$contact_id &lt;- ifelse( d$contact==&quot;high&quot; , 2 , 1 ) (10_confounds_poisson.r: contact_id is 1 (low) or 2 (high))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Centre of the intercept prior, on the log scale</td><td>3 log tools</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>a[C] ~ dnorm( 3 , 0.5 ) (a[C] ~ dnorm( 3 , 0.5 ))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Spread of the intercept prior</td><td>0.5 log tools</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>a[C] ~ dnorm( 3 , 0.5 ) (a[C] ~ dnorm( 3 , 0.5 ))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Spread of the slope prior in the model that is fitted</td><td>0.2 sd</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>b[C] ~ dnorm( 0 , 0.2 ) (b[C] ~ dnorm( 0 , 0.2 ))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Spread of the slope prior in the first, wide try</td><td>10 sd</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>b &lt;- rnorm( N , 0 , 10 ) (b &lt;- rnorm( N , 0 , 10 ) in the prior-curve plot)</td></tr>
+<tr><td>Counts need their own model: the Poisson: Prior curves drawn in each plot</td><td>10 curves</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>N &lt;- 10 (N &lt;- 10)</td></tr>
+<tr><td>Counts need their own model: the Poisson: Top of the expected-count axis in the prior plots</td><td>100 tools</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>ylim=c(0,100) (ylim=c(0,100))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Top of the tools axis in the data plots</td><td>75 tools</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td>ylim=c(0,75) (ylim=c(0,75))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Spread (sd) of log population</td><td>1.53 log people</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td># 1.53 is sd of log(population) (comment: 1.53 is sd of log(population))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Mean of log population</td><td>9 log people</td><td>From the lecture code</td><td>raw-material/sources/10_confounds_poisson.r</td><td># 9 is mean of log(population) (comment: 9 is mean of log(population))</td></tr>
+<tr><td>Counts need their own model: the Poisson: Poisson models fitted to the tools data</td><td>3 models</td><td>Our reading</td><td>raw-material/sources/10_confounds_poisson.r</td><td>m11.11 &lt;- ulam( (m11.9, m11.10 and m11.11 all use dpois)</td></tr>
+<tr><td>Counts need their own model: the Poisson: Typical tools at the centre of the intercept prior</td><td>20.1 tools</td><td>Our reading</td><td>raw-material/sources/10_confounds_poisson.r</td><td>a[C] ~ dnorm( 3 , 0.5 ) (e to the power 3, worked from a ~ dnorm(3, 0.5); the script prints no such number)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Response levels in the trolley data</td><td>7 levels</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>for ( i in 1:7 ) lines( c(i,i) , c(0,y[i]) , lwd=8 , col=2 ) (11_ordered_categories.r: the response runs 1 to 7)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Cut points between seven levels</td><td>6 cut points</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>plot( lpc[1:6] , ilpc[1:6] (the cumulative log-odds plot draws lpc[1:6]; the seventh is Inf)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Predictors in the first ordered model</td><td>3 predictors</td><td>Our reading</td><td>raw-material/sources/11_ordered_categories.r</td><td>c(bA,bI,bC) ~ normal(0,0.5) (action, intention and contact)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Spread of the prior on each slope</td><td>0.5 sd</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>c(bA,bI,bC) ~ normal(0,0.5) (c(bA,bI,bC) ~ normal(0,0.5))</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Spread of the prior on the cut points</td><td>1 sd</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>alpha ~ normal(0,1) (alpha ~ normal(0,1))</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Shift swept across all cut points, lowest</td><td>-2 log-odds</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>phi_seq &lt;- c(phi_seq, seq( from=2 , to=-2 , len=nsteps*2 ) ) (phi_seq runs 0 to 2, to -2, back to 0)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Shift swept across all cut points, highest</td><td>2 log-odds</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>phi_seq &lt;- c(phi_seq, seq( from=2 , to=-2 , len=nsteps*2 ) ) (phi_seq runs 0 to 2, to -2, back to 0)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Education levels, in order</td><td>8 levels</td><td>Our reading</td><td>raw-material/sources/11_ordered_categories.r</td><td>edu_levels &lt;- c( 6 , 1 , 8 , 4 , 7 , 2 , 5 , 3 ) (edu_levels has eight values)</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Steps between the eight education levels</td><td>7 steps</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>simplex[7]: delta ~ dirichlet( a ) (simplex[7]: delta ~ dirichlet( a ))</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Prior weight on each step in the model</td><td>2</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>dat$a &lt;- rep(2,7) (dat$a &lt;- rep(2,7))</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Prior weight on each step in the first animation</td><td>10</td><td>From the lecture code</td><td>raw-material/sources/11_ordered_categories.r</td><td>a &lt;- 10 (a &lt;- 10; delta &lt;- rdirichlet( nf , a=rep(a,7) ))</td></tr>
+<tr><td>Ranks are ordered, but not evenly spaced: Share of the education effect each step gets if all are even</td><td>0.143</td><td>Our reading</td><td>raw-material/sources/11_ordered_categories.r</td><td>simplex[7]: delta ~ dirichlet( a ) (1 divided by 7; the script prints no such number)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Multilevel models"><h2 class="sx-h2">Unit 5 · Multilevel models</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Multilevel models</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Partial pooling: small groups borrow strength: Error treating each group alone</td><td>0.0489 mean squared error</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>partial pooling cuts MSE from 0.0489 (raw isolated averages) to 0.0143 (experiments/results/summary.json: 20 groups of 5)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Error with partial pooling</td><td>0.0143 mean squared error</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>partial pooling cuts MSE from 0.0489 (raw isolated averages) to 0.0143 (experiments/results/summary.json)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Tanks in the tadpole example</td><td>48 tanks</td><td>From the lecture code</td><td>raw-material/sources/12_intro_multilevel_models.r</td><td>axis( 1 , at=c(1,16,32,48) , labels=c(1,16,32,48) ) (12_intro_multilevel_models.r: reedfrogs)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Sales at the small kiosk (puzzle example)</td><td>4 sales</td><td>From a concept note</td><td>analysis/why-ladder/partial-pooling-multilevel-shrinkage.md</td><td>A tiny pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%. (the concept note's puzzle; example)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Returns at the kiosk</td><td>0 share</td><td>From a concept note</td><td>analysis/why-ladder/partial-pooling-multilevel-shrinkage.md</td><td>A tiny pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%. (0% raw return rate; example)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Sales at the flagship store (puzzle example)</td><td>4,000 sales</td><td>From a concept note</td><td>analysis/why-ladder/partial-pooling-multilevel-shrinkage.md</td><td>A tiny pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%. (example)</td></tr>
+<tr><td>Partial pooling: small groups borrow strength: Return rate at the flagship store</td><td>0.03 share</td><td>From a concept note</td><td>analysis/why-ladder/partial-pooling-multilevel-shrinkage.md</td><td>A tiny pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%. (3%; example)</td></tr>
+<tr><td>Learn about the population of groups too: Cafes visited</td><td>5 cafes</td><td>From the lecture code</td><td>raw-material/sources/12_intro_multilevel_models.r</td><td>n_cafes &lt;- 5 (12_intro_multilevel_models.r: n_cafes &lt;- 5)</td></tr>
+<tr><td>Learn about the population of groups too: Visits in all</td><td>20 visits</td><td>From the lecture code</td><td>raw-material/sources/12_intro_multilevel_models.r</td><td>n_visits &lt;- 20 (n_visits &lt;- 20)</td></tr>
+<tr><td>Learn about the population of groups too: Average of the true waits drawn for the cafes</td><td>5 waits</td><td>From the lecture code</td><td>raw-material/sources/12_intro_multilevel_models.r</td><td>w &lt;- rpois(n_cafes,5) (w &lt;- rpois(n_cafes, 5))</td></tr>
+<tr><td>Learn about the population of groups too: Waiting time of each cafe in the sample</td><td>Not stated</td><td>From the lecture code</td><td></td><td> (drawn at random; not printed)</td></tr>
+<tr><td>Group-level confounds and the group average: Groups</td><td>30 groups</td><td>From the lecture code</td><td>raw-material/sources/12_bonus_mundlak.r</td><td>N_groups &lt;- 30 (12_bonus_mundlak.r: N_groups &lt;- 30)</td></tr>
+<tr><td>Group-level confounds and the group average: People</td><td>200 people</td><td>From the lecture code</td><td>raw-material/sources/12_bonus_mundlak.r</td><td>N_id &lt;- 200 (N_id &lt;- 200)</td></tr>
+<tr><td>Group-level confounds and the group average: True effect of the observed group trait Z</td><td>-0.5</td><td>From the lecture code</td><td>raw-material/sources/12_bonus_mundlak.r</td><td>bZY &lt;- (-0.5) (bZY &lt;- -0.5)</td></tr>
+<tr><td>Group-level confounds and the group average: Intercept in the simulation</td><td>-2 effect</td><td>From the lecture code</td><td>raw-material/sources/12_bonus_mundlak.r</td><td>a0 &lt;- (-2) (a0 &lt;- -2)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Measurement and missing data"><h2 class="sx-h2">Unit 6 · Measurement and missing data</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Measurement and missing data</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Noise in an input flattens the slope: True slope</td><td>2</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>True slope is 2.00 (experiments/results/summary.json)</td></tr>
+<tr><td>Noise in an input flattens the slope: Slope found with a noisy input</td><td>0.99</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>flattens the naive OLS slope to 0.99 (3,000 rows, noise of size 1 added to the input)</td></tr>
+<tr><td>Noise in an input flattens the slope: People in the recall-bias example</td><td>500 people</td><td>From the lecture code</td><td>raw-material/sources/17_measurement_error.r</td><td>N &lt;- 500 (17_measurement_error.r: N &lt;- 500)</td></tr>
+<tr><td>Noise in an input flattens the slope: True effect of parent income on child income</td><td>0.75</td><td>From the lecture code</td><td>raw-material/sources/17_measurement_error.r</td><td>C &lt;- rnorm(N,0.75*P) (C &lt;- rnorm(N, 0.75*P))</td></tr>
+<tr><td>Noise in an input flattens the slope: Weight on the parent's income in the recalled value</td><td>0.8</td><td>From the lecture code</td><td>raw-material/sources/17_measurement_error.r</td><td>Pstar &lt;- rnorm(N, 0.8*P + 0.2*C ) (Pstar &lt;- rnorm(N, 0.8*P + 0.2*C))</td></tr>
+<tr><td>Noise in an input flattens the slope: Weight on the child's own income in the recalled value</td><td>0.2</td><td>From the lecture code</td><td>raw-material/sources/17_measurement_error.r</td><td>Pstar &lt;- rnorm(N, 0.8*P + 0.2*C )</td></tr>
+<tr><td>Why is the value missing?: Homework papers in each dog example</td><td>100 papers</td><td>From the lecture code</td><td>raw-material/sources/18_missing_data.r</td><td>N &lt;- 100 (18_missing_data.r: N &lt;- 100)</td></tr>
+<tr><td>Why is the value missing?: Share eaten at random</td><td>0.5</td><td>From the lecture code</td><td>raw-material/sources/18_missing_data.r</td><td>D &lt;- rbern(N,0.5) (rbern(N, 0.5))</td></tr>
+<tr><td>Why is the value missing?: Share eaten where the student studied more than average</td><td>0.8</td><td>From the lecture code</td><td>raw-material/sources/18_missing_data.r</td><td>D &lt;- rbern(N, ifelse(S&gt;0,0.8,0) ) (ifelse(S&gt;0, 0.8, 0))</td></tr>
+<tr><td>Why is the value missing?: Share eaten in the ceiling example where S is above zero</td><td>1</td><td>From the lecture code</td><td>raw-material/sources/18_missing_data.r</td><td>D &lt;- rbern(N, ifelse(S&gt;0,1,0) ) (ifelse(S&gt;0, 1, 0))</td></tr>
+<tr><td>Why is the value missing?: Share eaten where the homework was poor</td><td>0.9</td><td>From the lecture code</td><td>raw-material/sources/18_missing_data.r</td><td>D &lt;- rbern(N, ifelse(H&lt;0,0.9,0) ) (ifelse(H&lt;0, 0.9, 0))</td></tr>
+<tr><td>Build the model from how the system works: Prior on p, first setting</td><td>25 beta shape</td><td>From the lecture code</td><td>raw-material/sources/19_gen_lin_madness.r</td><td>p ~ beta( 25 , 50 ), (p ~ beta(25, 50))</td></tr>
+<tr><td>Build the model from how the system works: Prior on p, second setting</td><td>50 beta shape</td><td>From the lecture code</td><td>raw-material/sources/19_gen_lin_madness.r</td><td>p ~ beta( 25 , 50 ),</td></tr>
+<tr><td>Build the model from how the system works: Prior on k, rate</td><td>0.5 rate</td><td>From the lecture code</td><td>raw-material/sources/19_gen_lin_madness.r</td><td>k ~ exponential( 0.5 ), (k ~ exponential(0.5))</td></tr>
+<tr><td>Build the model from how the system works: Prior on the spread, rate</td><td>1 rate</td><td>From the lecture code</td><td>raw-material/sources/19_gen_lin_madness.r</td><td>sigma ~ exponential( 1 ) (sigma ~ exponential(1))</td></tr>
+<tr><td>Build the model from how the system works: Power of height in the weight formula</td><td>3 power</td><td>From the lecture code</td><td>raw-material/sources/19_gen_lin_madness.r</td><td>exp(mu) &lt;- 3.141593 * k * p^2 * H^3, (H^3)</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">Statistical Rethinking 2026</a></nav>
 </body>
 </html>

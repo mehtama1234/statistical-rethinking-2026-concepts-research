@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Ledger — Statistical Rethinking 2026</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="earlier-index.html">Statistical Rethinking 2026</a></div>
+    <div>
+      <a href="earlier-index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="earlier-sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
+      <h1>Pinned Sources &amp; Review Gate</h1>
+      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://github.com/rmcelreath/stat_rethinking_2026">https://github.com/rmcelreath/stat_rethinking_2026</a></p>
+    </div>
+  </header>
+  <main class="sd-wrap"><section class="sd-section">
+    <table class="sd-table">
+      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
+      <tbody><tr><td>course_concept:sr2026-elemental-confounds</td><td><code>raw-material/sources/05_elemental_confounds.r</code></td><td><code>ad6140c05f9d2348...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-bayesian-updating</td><td><code>raw-material/sources/02_globe_tossing_updating.r</code></td><td><code>0fa1f1650fe33d17...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-measurement-error</td><td><code>raw-material/sources/17_measurement_error.r</code></td><td><code>ff9f67f0aafb5c2f...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-missing-data-imputation</td><td><code>raw-material/sources/18_missing_data.r</code></td><td><code>7ea5ea3c648ed99a...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-partial-pooling</td><td><code>raw-material/sources/12_intro_multilevel_models.r</code></td><td><code>ad6d208a25954276...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:sr2026-overfitting-regularization</td><td><code>raw-material/sources/07_overfitting_animations.r</code></td><td><code>0ed2bb4be22b60db...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
+    </table>
+  </section></main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Richard McElreath: Statistical Rethinking (2026 Edition)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
