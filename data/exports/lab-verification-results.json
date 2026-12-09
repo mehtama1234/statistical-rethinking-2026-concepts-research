@@ -1,6 +1,6 @@
 {
   "repo": "statistical-rethinking-2026-concepts-research",
-  "labs_run": 4,
+  "labs_run": 6,
   "status": "passed",
   "results": [
     {
@@ -62,6 +62,128 @@
         "out_of_sample_error_reduction_ratio": 3.5
       },
       "takeaway": "On n=20 points, a degree-5 curve with a flat prior achieves lower training MSE (0.175) but worse out-of-sample MSE (0.859) than a regularizing prior (0.245, 3.50x lower)."
+    },
+    {
+      "lab_id": "lab05_measurement_error_attenuation",
+      "topic": "measurement-error-attenuation",
+      "fundamental_limit": "information",
+      "metrics": {
+        "n": 2000,
+        "beta_true": 0.8,
+        "naive_slope_sigma0": 0.8004,
+        "naive_slope_sigma2": 0.1646,
+        "corrected_slope_sigma2": 0.7946,
+        "crossover_sigma_below_half_slope": 1.5
+      },
+      "sweep": [
+        {
+          "sigma_err": 0.0,
+          "naive_slope": 0.8004,
+          "corrected_slope": 0.8004,
+          "attenuation_ratio": 1.0005,
+          "below_half_true_slope": false
+        },
+        {
+          "sigma_err": 0.25,
+          "naive_slope": 0.7538,
+          "corrected_slope": 0.801,
+          "attenuation_ratio": 0.9423,
+          "below_half_true_slope": false
+        },
+        {
+          "sigma_err": 0.5,
+          "naive_slope": 0.6409,
+          "corrected_slope": 0.8006,
+          "attenuation_ratio": 0.8011,
+          "below_half_true_slope": false
+        },
+        {
+          "sigma_err": 1.0,
+          "naive_slope": 0.4034,
+          "corrected_slope": 0.835,
+          "attenuation_ratio": 0.5042,
+          "below_half_true_slope": false
+        },
+        {
+          "sigma_err": 1.5,
+          "naive_slope": 0.2397,
+          "corrected_slope": 0.7453,
+          "attenuation_ratio": 0.2996,
+          "below_half_true_slope": true
+        },
+        {
+          "sigma_err": 2.0,
+          "naive_slope": 0.1646,
+          "corrected_slope": 0.7946,
+          "attenuation_ratio": 0.2057,
+          "below_half_true_slope": true
+        }
+      ],
+      "passed": true,
+      "takeaway": "At sigma_err=2.0, naive OLS shrinks the true slope (0.8) down to 0.165, while modeling sensor error recovers 0.795."
+    },
+    {
+      "lab_id": "lab06_missing_data_generative_imputation",
+      "topic": "missing-data-generative-imputation",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "n": 1500,
+        "true_slope": 0.6,
+        "mcar_slope_at_p09": 0.5971,
+        "mnar_cc_slope_at_p09": 0.427,
+        "mnar_cc_intercept_at_p09": 0.3001,
+        "modeled_slope_at_p09": 0.5487,
+        "crossover_p_drop_bias_gt_0_15": 0.9
+      },
+      "sweep": [
+        {
+          "p_drop_when_h_lt_0": 0.0,
+          "mcar_cc_slope": 0.5922,
+          "mnar_cc_intercept": -0.0064,
+          "mnar_cc_slope": 0.5922,
+          "modeled_missingness_intercept": -0.0064,
+          "modeled_missingness_slope": 0.5922,
+          "cc_slope_bias_exceeds_0_15": false
+        },
+        {
+          "p_drop_when_h_lt_0": 0.25,
+          "mcar_cc_slope": 0.5924,
+          "mnar_cc_intercept": 0.026,
+          "mnar_cc_slope": 0.5896,
+          "modeled_missingness_intercept": -0.0106,
+          "modeled_missingness_slope": 0.5919,
+          "cc_slope_bias_exceeds_0_15": false
+        },
+        {
+          "p_drop_when_h_lt_0": 0.5,
+          "mcar_cc_slope": 0.5912,
+          "mnar_cc_intercept": 0.0771,
+          "mnar_cc_slope": 0.5825,
+          "modeled_missingness_intercept": -0.0102,
+          "modeled_missingness_slope": 0.6014,
+          "cc_slope_bias_exceeds_0_15": false
+        },
+        {
+          "p_drop_when_h_lt_0": 0.75,
+          "mcar_cc_slope": 0.5948,
+          "mnar_cc_intercept": 0.1496,
+          "mnar_cc_slope": 0.5439,
+          "modeled_missingness_intercept": -0.0344,
+          "modeled_missingness_slope": 0.6064,
+          "cc_slope_bias_exceeds_0_15": false
+        },
+        {
+          "p_drop_when_h_lt_0": 0.9,
+          "mcar_cc_slope": 0.5971,
+          "mnar_cc_intercept": 0.3001,
+          "mnar_cc_slope": 0.427,
+          "modeled_missingness_intercept": 0.0273,
+          "modeled_missingness_slope": 0.5487,
+          "cc_slope_bias_exceeds_0_15": true
+        }
+      ],
+      "passed": true,
+      "takeaway": "Under MNAR dropout (p=0.9), complete-case deletion flattens slope from 0.6 to 0.427 and inflates intercept to 0.300, while modeling missingness restores slope 0.549."
     }
   ]
 }

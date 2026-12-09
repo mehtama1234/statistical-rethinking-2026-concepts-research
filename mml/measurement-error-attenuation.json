@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:measurement-error-attenuation",
+  "kind": "domain_synthesis",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "title": "Why Ignoring Noisy Sensors Silently Shrinks Real Relationships Toward Zero",
+  "question_and_purpose": "Does random shaking in your measuring tool just add harmless fuzz, or does it actively distort your conclusions?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "ruler",
+    "blur",
+    "true",
+    "flat",
+    "error"
+  ],
+  "layer_1_plain_answer": "Random blur in an input measurement does not merely add harmless fuzz. Because extreme readings often come from upward or downward ruler error, the fitted trend line tilts flat toward zero. Modeling the true hidden value separately from sensor error recovers the real slope.",
+  "why_ladder": {
+    "what_changed": "Explicit measurement-error models treat the true quantity as a hidden variable generating the noisy observed readings rather than plugging raw noisy numbers straight into regression.",
+    "why_it_helps": "Separating sensor error from true variation restores the underlying slope and widens uncertainty where instruments are sloppy.",
+    "why_that_matters": "Random noise in an input predictor systematically flattens estimated slopes toward zero (attenuation bias), hiding real physical or clinical effects.",
+    "fundamental_limit": "information",
+    "simple_picture": "Reading a blurry ruler makes tall and short bars look closer in height than they really are, making the link between height and weight look weaker than it truly is.",
+    "disproof_test": "If you double random measurement noise on an input column while keeping the true relationship unchanged, a naive regression slope shrinks toward zero even with infinite rows."
+  },
+  "familiar_situation": {
+    "example": "Comparing runner speed against age when ages are guessed roughly by eye—sloppy guesses smear the speed-versus-age curve flatter than it really is.",
+    "what_analogy_does_not_preserve": "Eye guesses can also be systematically biased, whereas a classical measurement-error model requires knowing or calibrating the distribution of instrument error."
+  },
+  "concepts": [
+    {
+      "word": "ruler",
+      "meaning": "The instrument or survey used to record a predictor value."
+    },
+    {
+      "word": "blur",
+      "meaning": "Random measurement noise added to the true underlying value."
+    },
+    {
+      "word": "true",
+      "meaning": "The unobserved latent quantity that actually drives the outcome."
+    },
+    {
+      "word": "flat",
+      "meaning": "The attenuated slope pulled toward zero when noisy inputs are taken at face value."
+    },
+    {
+      "word": "error",
+      "meaning": "Known or calibrated sensor variance separating observed readings from true values."
+    }
+  ],
+  "relationships": [
+    "Adding random noise to a predictor shrinks the naive regression slope by the reliability ratio var(X) / (var(X) + var(error)).",
+    "Modeling latent true values with known sensor error variance recovers the unattenuated slope."
+  ],
+  "mechanism": [
+    "Represent each noisy observation as drawn from a distribution centered on the latent true value with sensor standard deviation.",
+    "Regress the outcome on the latent true value rather than the raw noisy observation.",
+    "Shrink extreme noisy observations toward the population trend and propagate uncertainty."
+  ],
+  "boundary": "Classical random measurement-error correction requires known or calibrated error variance; systematic recall bias correlated with the outcome requires modeling that causal link explicitly.",
+  "precise_terms": [
+    {
+      "term": "Attenuation bias (regression dilution)",
+      "plain_anchor": "systematic flattening of an estimated slope toward zero caused by blur in the predictor"
+    },
+    {
+      "term": "Latent measurement model",
+      "plain_anchor": "a generative model treating true values as hidden variables linked to noisy readings by known ruler error"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/measurement-error-attenuation.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Requires calibrated sensor error variance or repeated measurements to identify the latent true variance.",
+    "source_sha256": "800074ba1b416d47269c3d5dcf63e8553ed8ac2b5d8d9269d85d31cfd04818c4"
+  },
+  "challenge": "Objection: Doesn't collecting 100,000 rows average out random measurement noise? Check: In labs/lab05_measurement_error_attenuation.py, even at large sample size, once sensor noise equals predictor spread, the naive slope drops below half the true effect.",
+  "transfer": {
+    "scenario": "A nutrition study asks people to recall last week's sodium intake from memory and finds a surprisingly weak link to blood pressure across 50,000 participants.",
+    "question": "Why might the true effect of sodium on blood pressure be much stronger than the naive slope?"
+  },
+  "rubric": {
+    "strong": "Explains attenuation bias from noisy self-reported intake, notes that large sample size does not remove predictor dilution, and recommends a calibrated latent measurement-error submodel.",
+    "partial": "Notes recall is noisy without explaining why the naive slope tilts systematically toward zero.",
+    "misconception": "Assumes collecting 50,000 noisy surveys averages out input measurement bias."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -5,64 +5,94 @@
     "fork-pipe-collider-confounds-clean-writeup.md": {
       "id": "1k8bxJjBN1IGwnRDsU8YKlZ35-eL6VPJFb1bcvtDSak4",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:01+00:00"
+      "updated_at": "2026-12-09T16:32:09+00:00"
     },
     "fork-pipe-collider-confounds-notebooklm-source.md": {
       "id": "15NNF2m3oUgAPR7B11B7BgW3yzs_cXzVfgC1a0hdnJBs",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:04+00:00"
+      "updated_at": "2026-12-09T16:32:11+00:00"
     },
     "garden-of-forking-data-updating-clean-writeup.md": {
       "id": "18-quebbQLnhDnQIc_CqPxyexm1it9k2nX-WyhZKoe0w",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:08+00:00"
+      "updated_at": "2026-12-09T16:32:13+00:00"
     },
     "garden-of-forking-data-updating-notebooklm-source.md": {
       "id": "1j6V4Leqy3FR00qW8AhcBOWw6Dxpr1jJUV8GO5H6OM6g",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:10+00:00"
+      "updated_at": "2026-12-09T16:32:15+00:00"
     },
     "partial-pooling-multilevel-shrinkage-clean-writeup.md": {
       "id": "1ZZNFiaCiHiysp2T5vlp8Nbxgqi1wJp2k2BuHZzNxRsY",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:13+00:00"
+      "updated_at": "2026-12-09T16:32:29+00:00"
     },
     "partial-pooling-multilevel-shrinkage-notebooklm-source.md": {
       "id": "10gZTS2KCXIJJt5pQyEpr3qKsu5tsG9ERq3-ghBD03C0",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:16+00:00"
+      "updated_at": "2026-12-09T16:32:31+00:00"
     },
     "regularizing-priors-vs-overfitting-clean-writeup.md": {
       "id": "1FhmblNtUz4SNFCHQWtuRGMmandTDhWG3feJ1voBH_vc",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:18+00:00"
+      "updated_at": "2026-12-09T16:32:33+00:00"
     },
     "regularizing-priors-vs-overfitting-notebooklm-source.md": {
       "id": "1M2CDKvwCB99dg--niudfmwqoe27KYo2cpX_R7__D5Mo",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:21+00:00"
+      "updated_at": "2026-12-09T16:32:35+00:00"
     },
     "fork-pipe-collider-confounds-podcast-prompt.txt": {
       "id": "1wtk6cQBDsrMQ9T1lRBSzhpCUu58065hf",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:22+00:00"
+      "updated_at": "2026-12-09T16:32:36+00:00"
     },
     "garden-of-forking-data-updating-podcast-prompt.txt": {
       "id": "1WiSxzHtS7PXFJXKxV1JkQ0a2qKKEySgW",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:22+00:00"
+      "updated_at": "2026-12-09T16:32:37+00:00"
     },
     "partial-pooling-multilevel-shrinkage-podcast-prompt.txt": {
       "id": "1S9NfaFf1PAb_Fl-HewvMu9K0yuHjFm3P",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:23+00:00"
+      "updated_at": "2026-12-09T16:32:40+00:00"
     },
     "regularizing-priors-vs-overfitting-podcast-prompt.txt": {
       "id": "1SKDNcz007G0ObthNoUkCupNMdZt-eN3Q",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:24+00:00"
+      "updated_at": "2026-12-09T16:32:41+00:00"
+    },
+    "measurement-error-attenuation-clean-writeup.md": {
+      "id": "1dOESf4y_iZmyzRQr6L0-l48qT-OfDfSfWkh80hyaZvs",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:18+00:00"
+    },
+    "measurement-error-attenuation-notebooklm-source.md": {
+      "id": "1iLeT4atY5n0lVsZWfCFB0FBZ58eDC6YB6USuL8CTgf8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:20+00:00"
+    },
+    "missing-data-generative-imputation-clean-writeup.md": {
+      "id": "1fhFysVvPnEY1jb3dnlCc6BLt7J14_6aG3w68eRXk8eo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:23+00:00"
+    },
+    "missing-data-generative-imputation-notebooklm-source.md": {
+      "id": "14xlAef2pDVVGy2-7RjVRriBlac5dlqt-pPYqe_qLBUA",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:27+00:00"
+    },
+    "measurement-error-attenuation-podcast-prompt.txt": {
+      "id": "15XLFU0HDLujw6CtNOsNZtNTZVaffSPbK",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:38+00:00"
+    },
+    "missing-data-generative-imputation-podcast-prompt.txt": {
+      "id": "1m3XukVcFPipXCgpyXt5cY_9pSlMgooe_",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:39+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1BVLST06z_zHhRAjIKXvXMJY-2IZbLJKW",
-  "updated_at": "2026-12-09T16:17:24+00:00"
+  "updated_at": "2026-12-09T16:32:41+00:00"
 }
