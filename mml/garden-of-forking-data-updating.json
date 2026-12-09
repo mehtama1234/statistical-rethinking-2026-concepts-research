@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:garden-of-forking-data-updating",
+  "kind": "domain_synthesis",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "title": "Why Counting Ways Data Can Happen Updates Beliefs Without Arbitrary Cutoffs",
+  "question_and_purpose": "How should your confidence change when you only get to see a tiny handful of clues?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "clue",
+    "count",
+    "path",
+    "share",
+    "zero"
+  ],
+  "layer_1_plain_answer": "List every explanation that could have produced your clues and count how many ways each one matches what you saw. Multiply each explanation's old share by its new path count and rescale so shares add to one. If you start by giving the true explanation a zero share, no number of future clues can bring it back.",
+  "why_ladder": {
+    "what_changed": "Sequential updating multiplies starting plausibility by the exact count of paths through which each hypothesis could generate the observed sample, then rescales.",
+    "why_it_helps": "Each new clue updates the entire plausibility curve smoothly without discarding uncertainty or forcing small samples into brittle yes-or-no cutoffs.",
+    "why_that_matters": "With small sample support, single point estimates hide how many competing explanations remain nearly equally consistent with the observed clues.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Counting how many paths through a branching garden lead to the exact pebbles drawn from a bag, and weighting each bag by its share of valid paths.",
+    "disproof_test": "Assigning a literal zero starting share to the true proportion guarantees it stays at zero no matter how many matching observations arrive later."
+  },
+  "familiar_situation": {
+    "example": "Eliminating suspects in a board game by counting how many card deals are still consistent with every clue revealed so far.",
+    "what_analogy_does_not_preserve": "Board-game clues are deterministic yes-or-no eliminations, whereas statistical observations leave noisy hypotheses with small positive shares rather than instant elimination."
+  },
+  "concepts": [
+    {
+      "word": "clue",
+      "meaning": "A single new observation used to judge competing explanations."
+    },
+    {
+      "word": "count",
+      "meaning": "The number of ways an explanation could produce the observed clue."
+    },
+    {
+      "word": "path",
+      "meaning": "One possible sequence of draws or events under a given explanation."
+    },
+    {
+      "word": "share",
+      "meaning": "The fraction of total plausibility assigned to one explanation."
+    },
+    {
+      "word": "zero",
+      "meaning": "A starting share of nothing that blocks any future update from reviving an explanation."
+    }
+  ],
+  "relationships": [
+    "Each new clue multiplies an explanation's prior share by its compatible path count.",
+    "Small clue counts leave wide plausibility shares across many explanations."
+  ],
+  "mechanism": [
+    "Assign positive starting shares across all candidate proportions.",
+    "Count how many ways each candidate could produce the new clue.",
+    "Multiply old shares by those counts and rescale so all shares sum to one."
+  ],
+  "boundary": "Breaks down if the true explanation is excluded from the candidate set with a literal zero prior, or if the data-generating process changes mid-sequence.",
+  "precise_terms": [
+    {
+      "term": "Posterior distribution",
+      "plain_anchor": "the updated plausibility share across all candidate explanations after counting the observed clues"
+    },
+    {
+      "term": "Prior plausibility",
+      "plain_anchor": "the starting share assigned to each explanation before seeing the new clue"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/garden-of-forking-data-updating.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not guarantee fast convergence if the observation likelihood model is misspecified.",
+    "source_sha256": "eb1d0f26081860eb76c28e64eb79f1cd8bab929cef7ee487f9f351566a11fa64"
+  },
+  "challenge": "A tester argues 3 passing samples prove perfection; computing the exact Beta posterior after 3 successes shows substantial share still remains on 10% to 30% failure rates.",
+  "transfer": {
+    "scenario": "A factory tests 3 microchips from a new vendor and all 3 pass.",
+    "question": "Why should the quality team keep a wide uncertainty range instead of declaring a 0% defect rate, and what prior mistake must they avoid?"
+  },
+  "rubric": {
+    "strong": "Updates a full plausibility curve over defect rates, showing 3 passes rule out 100% failure while leaving real share on 10% to 30% defect rates, and avoids zeroing out plausible rates.",
+    "partial": "Notes 3 samples is too small without showing how plausibility shifts smoothly across candidate rates.",
+    "misconception": "Treats 3 out of 3 passes as proof that the true defect rate is 0%."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

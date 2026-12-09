@@ -1,0 +1,67 @@
+{
+  "repo": "statistical-rethinking-2026-concepts-research",
+  "labs_run": 4,
+  "status": "passed",
+  "results": [
+    {
+      "lab_id": "lab01_fork_pipe_collider_confounds",
+      "topic": "fork-pipe-collider-confounds",
+      "fundamental_limit": "information",
+      "metrics": {
+        "n_samples": 4000,
+        "collider_full_population_corr": 0.0252,
+        "collider_selected_top10pct_corr": -0.6649,
+        "fork_raw_corr": 0.6549,
+        "fork_conditioned_on_z1_corr": 0.0444
+      },
+      "takeaway": "Conditioning on the collider turns independent causes (r=+0.025) into a spurious negative correlation (r=-0.665), whereas conditioning on the fork removes spurious correlation (r=+0.655 -> +0.044)."
+    },
+    {
+      "lab_id": "lab02_garden_of_forking_data_updating",
+      "topic": "garden-of-forking-data-updating",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "small_sample_n": 3,
+        "small_sample_posterior_mean": 0.804,
+        "small_sample_90pct_width": 0.51,
+        "large_sample_n": 30,
+        "large_sample_water_count": 19,
+        "large_sample_posterior_mean": 0.625,
+        "large_sample_90pct_width": 0.28,
+        "zero_prior_share_at_true_p_after_30_tosses": 0.0
+      },
+      "takeaway": "After 3 passing tosses, the 90% plausible range remains wide (0.51), narrowing to 0.28 after 30 tosses; a literal zero prior keeps true_p=0.7 at 0.0 forever."
+    },
+    {
+      "lab_id": "lab03_partial_pooling_multilevel_shrinkage",
+      "topic": "partial-pooling-multilevel-shrinkage",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "n_groups": 48,
+        "mse_no_pooling": 0.02609,
+        "mse_partial_pooling": 0.00879,
+        "mse_complete_pooling": 0.0122,
+        "error_reduction_ratio_vs_no_pooling": 2.969,
+        "small_group_raw_range": 1.0,
+        "small_group_pooled_range": 0.3846
+      },
+      "takeaway": "Partial pooling cuts total MSE across 48 groups from 0.0261 (no pooling) to 0.0088 (2.97x lower), shrinking noisy n=5 group range from 1.00 to 0.38."
+    },
+    {
+      "lab_id": "lab04_regularizing_priors_vs_overfitting",
+      "topic": "regularizing-priors-vs-overfitting",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "n_train": 20,
+        "n_test": 200,
+        "degree": 5,
+        "flat_prior_in_sample_mse": 0.1747,
+        "flat_prior_out_of_sample_mse": 0.8591,
+        "regularizing_prior_in_sample_mse": 0.198,
+        "regularizing_prior_out_of_sample_mse": 0.2454,
+        "out_of_sample_error_reduction_ratio": 3.5
+      },
+      "takeaway": "On n=20 points, a degree-5 curve with a flat prior achieves lower training MSE (0.175) but worse out-of-sample MSE (0.859) than a regularizing prior (0.245, 3.50x lower)."
+    }
+  ]
+}

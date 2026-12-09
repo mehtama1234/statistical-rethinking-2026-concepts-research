@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:regularizing-priors-vs-overfitting",
+  "kind": "domain_synthesis",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "title": "Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise",
+  "question_and_purpose": "Why does a curve that passes through every single past data point usually predict the future poorly?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "wiggle",
+    "past",
+    "future",
+    "skeptical",
+    "noise"
+  ],
+  "layer_1_plain_answer": "Every dataset mixes real patterns with random noise. A wildly flexible curve can wiggle through every past point by memorizing that noise, which ruins its future guesses. Starting with a skeptical belief favors modest slopes, though making it too tight can flatten a huge real effect when data is scarce.",
+  "why_ladder": {
+    "what_changed": "Regularizing priors center starting plausibility around modest slopes instead of flat infinite ranges, checked by out-of-sample predictive error.",
+    "why_it_helps": "Skeptical priors demand strong data evidence before accepting extreme slopes, stopping flexible curves from bending around random noise in the training sample.",
+    "why_that_matters": "In-sample fit always improves when you add extra terms, so without regularization and out-of-sample checks a model learns noise that hurts future predictions.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Holding a flexible wire with gentle spring tension so it follows the real curve of nails without kinking wildly around every stray wobble.",
+    "disproof_test": "When the true slope is large and the skeptical prior is far narrower than the signal on tiny samples, out-of-sample error rises from underfitting."
+  },
+  "familiar_situation": {
+    "example": "Ignoring one abnormally cold Tuesday when packing for a week-long trip instead of rewriting your entire seasonal wardrobe around it.",
+    "what_analogy_does_not_preserve": "Packing is a single human judgment call, whereas regularizing priors mathematically damp every slope continuously and automatically yield to strong data."
+  },
+  "concepts": [
+    {
+      "word": "wiggle",
+      "meaning": "Extra bends in a curve that chase random fluctuations."
+    },
+    {
+      "word": "past",
+      "meaning": "The training sample already observed."
+    },
+    {
+      "word": "future",
+      "meaning": "Fresh unseen observations the model must predict."
+    },
+    {
+      "word": "skeptical",
+      "meaning": "Starting with low plausibility for extreme slopes until data proves otherwise."
+    },
+    {
+      "word": "noise",
+      "meaning": "Random variation in a sample that will not repeat in new data."
+    }
+  ],
+  "relationships": [
+    "Adding free curve terms lowers past training error even while raising future prediction error.",
+    "Skeptical starting beliefs damp noise-driven wiggles and reduce out-of-sample error."
+  ],
+  "mechanism": [
+    "Place a narrow starting distribution centered near zero on slope parameters.",
+    "Penalize extreme slopes unless strong sample evidence overrides the prior.",
+    "Score the fitted model on held-out observations rather than training fit."
+  ],
+  "boundary": "Regularization improves predictive accuracy, not causal identification; a well-regularized model can still estimate a biased causal effect if the DAG is wrong.",
+  "precise_terms": [
+    {
+      "term": "Regularizing prior",
+      "plain_anchor": "a skeptical starting belief centered near zero that damps extreme noise-driven slopes"
+    },
+    {
+      "term": "Out-of-sample deviance (PSIS/WAIC)",
+      "plain_anchor": "a score measuring how well a model predicts fresh unseen future points"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/regularizing-priors-vs-overfitting.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not establish causal validity; out-of-sample predictive criteria can prefer confounded models that predict well.",
+    "source_sha256": "9808b862bcc6b695fcb3e642c118b564156f3095b2dae0f42cc5e978a03afa656f"
+  },
+  "challenge": "A developer points to 99% training accuracy as proof of readiness; leave-one-out cross-validation reveals wildly oscillating predictions on held-out points.",
+  "transfer": {
+    "scenario": "A startup fits a 12-feature pricing formula to 18 past deals and gets 99% past accuracy, then loses money on the next 10 deals.",
+    "question": "What caused the failure on new deals, and what guard fixes it?"
+  },
+  "rubric": {
+    "strong": "Identifies noise memorization from small sample support relative to 12 free slopes, and recommends skeptical regularizing priors plus out-of-sample validation.",
+    "partial": "Says 12 features is too many without linking to out-of-sample error or regularizing priors.",
+    "misconception": "Uses the 99% past accuracy as proof that the pricing formula is ready for deployment."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

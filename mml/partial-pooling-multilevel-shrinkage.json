@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:partial-pooling-multilevel-shrinkage",
+  "kind": "domain_synthesis",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "title": "Why Sharing Strength Across Groups Beats Treating Each Small Group in Isolation",
+  "question_and_purpose": "Why do the tiniest hospitals always show up at both the very top and very bottom of raw ranking lists?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "small",
+    "lucky",
+    "blend",
+    "group",
+    "average"
+  ],
+  "layer_1_plain_answer": "A small group with only five cases easily hits an extreme rate by a lucky streak or bad luck. Treating each group alone mistakes that noise for real skill. Learning the spread across all groups lets you blend small groups toward the overall average, while a large group with hundreds of cases barely moves.",
+  "why_ladder": {
+    "what_changed": "Multilevel models estimate individual group outcomes and the population spread across groups together, pulling noisy small-group estimates toward the group average.",
+    "why_it_helps": "Small groups with noisy raw averages borrow information from the wider population while large groups with abundant data keep their own distinct estimates.",
+    "why_that_matters": "Treating every small clinic, school, or store as an isolated island causes wild overreactions to small-sample luck.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Judging a rookie baseball player with 5 at-bats by blending their hot streak with the league average, while trusting a veteran with 5,000 at-bats almost completely.",
+    "disproof_test": "If groups are drawn from completely unrelated processes with no shared distribution, pooling them toward one grand mean biases genuine outliers."
+  },
+  "familiar_situation": {
+    "example": "Rating a brand-new restaurant with two 5-star reviews closer to the city average than a restaurant with two thousand 4.8-star reviews.",
+    "what_analogy_does_not_preserve": "Simple rating rules use a fixed hand-picked weight, whereas multilevel models learn the exact blending strength from how much groups actually vary."
+  },
+  "concepts": [
+    {
+      "word": "small",
+      "meaning": "A group with too few observations for its raw average to be stable."
+    },
+    {
+      "word": "lucky",
+      "meaning": "An extreme outcome caused by random chance in a tiny sample."
+    },
+    {
+      "word": "blend",
+      "meaning": "Combining a group's own rate with the overall population average."
+    },
+    {
+      "word": "group",
+      "meaning": "A cluster such as a hospital, tank, cafe, or store."
+    },
+    {
+      "word": "average",
+      "meaning": "The central rate across all groups in the population."
+    }
+  ],
+  "relationships": [
+    "Smaller group sample sizes produce wider random swings in raw averages.",
+    "Adaptive blending shrinks noisy small groups toward the population average while leaving large groups nearly untouched."
+  ],
+  "mechanism": [
+    "Estimate the population mean and between-group spread across all clusters.",
+    "Weight each group's raw rate against the population mean by its sample size.",
+    "Pull small-sample extremes inward while preserving well-sampled group differences."
+  ],
+  "boundary": "Assumes groups are exchangeable conditional on modeled covariates; fails if small groups systematically differ from large groups for unmodeled structural reasons.",
+  "precise_terms": [
+    {
+      "term": "Partial pooling (adaptive shrinkage)",
+      "plain_anchor": "the blend that pulls noisy small-group estimates toward the learned population average"
+    },
+    {
+      "term": "Multilevel / hierarchical model",
+      "plain_anchor": "a model that learns both individual group rates and the overall spread across groups"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/partial-pooling-multilevel-shrinkage.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not justify pooling groups that belong to fundamentally distinct, non-exchangeable populations without group-level predictors.",
+    "source_sha256": "4e9c406750e1bbd2607bfc39b120a5fc4f3095b2dae0f42cc5e978a03afa656f"
+  },
+  "challenge": "A manager objects that shrinking a small clinic's 100% score is unfair; out-of-sample validation shows unpooled raw rates have much higher squared error on future patients.",
+  "transfer": {
+    "scenario": "A retail chain ranks 200 stores by return rate. A pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%.",
+    "question": "Which estimate is more trustworthy, and how should the kiosk's rate be estimated?"
+  },
+  "rubric": {
+    "strong": "Explains that 4 sales has high small-sample noise and uses partial pooling proportional to sample size and between-store variance to shrink the kiosk toward the chain average.",
+    "partial": "Notes 4 sales is too small to trust without proposing adaptive blending toward the population distribution.",
+    "misconception": "Awards the kiosk best store based on its raw 0% rate."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

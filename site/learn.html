@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>statistical-rethinking-2026-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+  h2 { margin: 4px 0 8px; font: 600 1.2rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .ladder b { display: block; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">statistical-rethinking-2026-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <h1>statistical-rethinking-2026-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">4 validated MML packets · 0 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, plain answers, or mechanisms (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "statistical-rethinking-2026-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:fork-pipe-collider-confounds", "kind": "domain_synthesis", "domain_id": "statistical-rethinking-2026-concepts-research", "title": "Why Controlling for a Shared Effect Invents Fake Correlation Out of Thin Air", "question_and_purpose": "Why can adding an extra control column to your study actually make your answer worse instead of better?", "prior_understanding": "unknown", "everyday_words": ["cause", "effect", "filter", "link", "fake"], "layer_1_plain_answer": "When two separate causes both feed into one shared effect, using a filter on that effect creates a fake link between them. Knowing the shared effect happened and one cause was weak forces the other cause to be strong. If the third column is a shared cause instead, leaving it out causes bias and adding it fixes the link.", "why_ladder": {"what_changed": "Causal arrow mapping separates forks (shared causes that must be controlled) and pipes (middle steps) from colliders (shared effects that must stay uncontrolled).", "why_it_helps": "Conditioning on a collider opens an artificial information path between two independent causes, so leaving colliders out of the model stops manufactured bias.", "why_that_matters": "Observational data alone cannot tell a fork from a collider because both produce identical raw associations until you state causal direction.", "fundamental_limit": "information", "simple_picture": "If both talent and luck help someone get cast in a movie, looking only at hired actors makes talent and luck look negatively linked even when they are unrelated in the public.", "disproof_test": "Randomize one cause directly without filtering on the downstream outcome; the fake negative link between the two independent causes vanishes."}, "familiar_situation": {"example": "Among cars that will not start, a dead battery and an empty gas tank look negatively related even though battery age and fuel level are independent on the road.", "what_analogy_does_not_preserve": "A mechanic can open the hood to test battery and fuel directly, whereas observational tables often hide which column is a cause and which is an effect."}, "concepts": [{"word": "cause", "meaning": "An input that pushes another quantity to change."}, {"word": "effect", "meaning": "An outcome shaped by one or more upstream causes."}, {"word": "filter", "meaning": "Restricting a sample or holding a column fixed during analysis."}, {"word": "link", "meaning": "A statistical pattern where two columns move together."}, {"word": "fake", "meaning": "A pattern manufactured by the filter rather than real causal influence."}], "relationships": ["Two independent causes both raise the chance of a shared effect.", "Filtering on the shared effect forces a negative link between the two causes."], "mechanism": ["Two separate causes act independently in the full population.", "Both causes feed into one shared downstream effect.", "Conditioning on that shared effect makes knowing one cause informative about the other."], "boundary": "Applies when the controlled variable is a shared effect (collider) or its descendant; fails if the variable is a shared cause (fork), where omitting it leaves backdoor bias open.", "precise_terms": [{"term": "Collider bias", "plain_anchor": "a fake link created by using a filter on a shared effect of two causes"}, {"term": "Directed Acyclic Graph (DAG)", "plain_anchor": "a causal arrow map stating which column is a cause and which is an effect"}], "evidence": {"source": "research/deep-surveys/fork-pipe-collider-confounds.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Does not prove that any specific observational DAG is complete or free of unmeasured shared causes.", "source_sha256": "623c64750c6d0932d101628a6bcf47887c1dbe294c50216d87deb8cdd0df2c8e"}, "challenge": "A colleague insists adding every available column to a regression is always safer; drawing the causal arrow map and simulating a collider checks whether that extra column opens a fake path.", "transfer": {"scenario": "A hospital studies whether a vitamin prevents infection using only hospitalized patients, and finds a negative link between vitamin use and an unrelated genetic trait.", "question": "Why did that negative link appear, and what guard removes it?"}, "rubric": {"strong": "Identifies hospitalization as a shared effect (collider) of severe illness and other factors, and explains that analyzing the full population without filtering on hospitalization removes the fake link.", "partial": "Calls it selection bias without explaining why filtering on a shared effect turns independent causes into correlated ones.", "misconception": "Assumes adding more control columns or restricting to hospitalized cases always improves causal accuracy."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:garden-of-forking-data-updating", "kind": "domain_synthesis", "domain_id": "statistical-rethinking-2026-concepts-research", "title": "Why Counting Ways Data Can Happen Updates Beliefs Without Arbitrary Cutoffs", "question_and_purpose": "How should your confidence change when you only get to see a tiny handful of clues?", "prior_understanding": "unknown", "everyday_words": ["clue", "count", "path", "share", "zero"], "layer_1_plain_answer": "List every explanation that could have produced your clues and count how many ways each one matches what you saw. Multiply each explanation's old share by its new path count and rescale so shares add to one. If you start by giving the true explanation a zero share, no number of future clues can bring it back.", "why_ladder": {"what_changed": "Sequential updating multiplies starting plausibility by the exact count of paths through which each hypothesis could generate the observed sample, then rescales.", "why_it_helps": "Each new clue updates the entire plausibility curve smoothly without discarding uncertainty or forcing small samples into brittle yes-or-no cutoffs.", "why_that_matters": "With small sample support, single point estimates hide how many competing explanations remain nearly equally consistent with the observed clues.", "fundamental_limit": "sample_support", "simple_picture": "Counting how many paths through a branching garden lead to the exact pebbles drawn from a bag, and weighting each bag by its share of valid paths.", "disproof_test": "Assigning a literal zero starting share to the true proportion guarantees it stays at zero no matter how many matching observations arrive later."}, "familiar_situation": {"example": "Eliminating suspects in a board game by counting how many card deals are still consistent with every clue revealed so far.", "what_analogy_does_not_preserve": "Board-game clues are deterministic yes-or-no eliminations, whereas statistical observations leave noisy hypotheses with small positive shares rather than instant elimination."}, "concepts": [{"word": "clue", "meaning": "A single new observation used to judge competing explanations."}, {"word": "count", "meaning": "The number of ways an explanation could produce the observed clue."}, {"word": "path", "meaning": "One possible sequence of draws or events under a given explanation."}, {"word": "share", "meaning": "The fraction of total plausibility assigned to one explanation."}, {"word": "zero", "meaning": "A starting share of nothing that blocks any future update from reviving an explanation."}], "relationships": ["Each new clue multiplies an explanation's prior share by its compatible path count.", "Small clue counts leave wide plausibility shares across many explanations."], "mechanism": ["Assign positive starting shares across all candidate proportions.", "Count how many ways each candidate could produce the new clue.", "Multiply old shares by those counts and rescale so all shares sum to one."], "boundary": "Breaks down if the true explanation is excluded from the candidate set with a literal zero prior, or if the data-generating process changes mid-sequence.", "precise_terms": [{"term": "Posterior distribution", "plain_anchor": "the updated plausibility share across all candidate explanations after counting the observed clues"}, {"term": "Prior plausibility", "plain_anchor": "the starting share assigned to each explanation before seeing the new clue"}], "evidence": {"source": "research/deep-surveys/garden-of-forking-data-updating.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Does not guarantee fast convergence if the observation likelihood model is misspecified.", "source_sha256": "eb1d0f26081860eb76c28e64eb79f1cd8bab929cef7ee487f9f351566a11fa64"}, "challenge": "A tester argues 3 passing samples prove perfection; computing the exact Beta posterior after 3 successes shows substantial share still remains on 10% to 30% failure rates.", "transfer": {"scenario": "A factory tests 3 microchips from a new vendor and all 3 pass.", "question": "Why should the quality team keep a wide uncertainty range instead of declaring a 0% defect rate, and what prior mistake must they avoid?"}, "rubric": {"strong": "Updates a full plausibility curve over defect rates, showing 3 passes rule out 100% failure while leaving real share on 10% to 30% defect rates, and avoids zeroing out plausible rates.", "partial": "Notes 3 samples is too small without showing how plausibility shifts smoothly across candidate rates.", "misconception": "Treats 3 out of 3 passes as proof that the true defect rate is 0%."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:partial-pooling-multilevel-shrinkage", "kind": "domain_synthesis", "domain_id": "statistical-rethinking-2026-concepts-research", "title": "Why Sharing Strength Across Groups Beats Treating Each Small Group in Isolation", "question_and_purpose": "Why do the tiniest hospitals always show up at both the very top and very bottom of raw ranking lists?", "prior_understanding": "unknown", "everyday_words": ["small", "lucky", "blend", "group", "average"], "layer_1_plain_answer": "A small group with only five cases easily hits an extreme rate by a lucky streak or bad luck. Treating each group alone mistakes that noise for real skill. Learning the spread across all groups lets you blend small groups toward the overall average, while a large group with hundreds of cases barely moves.", "why_ladder": {"what_changed": "Multilevel models estimate individual group outcomes and the population spread across groups together, pulling noisy small-group estimates toward the group average.", "why_it_helps": "Small groups with noisy raw averages borrow information from the wider population while large groups with abundant data keep their own distinct estimates.", "why_that_matters": "Treating every small clinic, school, or store as an isolated island causes wild overreactions to small-sample luck.", "fundamental_limit": "sample_support", "simple_picture": "Judging a rookie baseball player with 5 at-bats by blending their hot streak with the league average, while trusting a veteran with 5,000 at-bats almost completely.", "disproof_test": "If groups are drawn from completely unrelated processes with no shared distribution, pooling them toward one grand mean biases genuine outliers."}, "familiar_situation": {"example": "Rating a brand-new restaurant with two 5-star reviews closer to the city average than a restaurant with two thousand 4.8-star reviews.", "what_analogy_does_not_preserve": "Simple rating rules use a fixed hand-picked weight, whereas multilevel models learn the exact blending strength from how much groups actually vary."}, "concepts": [{"word": "small", "meaning": "A group with too few observations for its raw average to be stable."}, {"word": "lucky", "meaning": "An extreme outcome caused by random chance in a tiny sample."}, {"word": "blend", "meaning": "Combining a group's own rate with the overall population average."}, {"word": "group", "meaning": "A cluster such as a hospital, tank, cafe, or store."}, {"word": "average", "meaning": "The central rate across all groups in the population."}], "relationships": ["Smaller group sample sizes produce wider random swings in raw averages.", "Adaptive blending shrinks noisy small groups toward the population average while leaving large groups nearly untouched."], "mechanism": ["Estimate the population mean and between-group spread across all clusters.", "Weight each group's raw rate against the population mean by its sample size.", "Pull small-sample extremes inward while preserving well-sampled group differences."], "boundary": "Assumes groups are exchangeable conditional on modeled covariates; fails if small groups systematically differ from large groups for unmodeled structural reasons.", "precise_terms": [{"term": "Partial pooling (adaptive shrinkage)", "plain_anchor": "the blend that pulls noisy small-group estimates toward the learned population average"}, {"term": "Multilevel / hierarchical model", "plain_anchor": "a model that learns both individual group rates and the overall spread across groups"}], "evidence": {"source": "research/deep-surveys/partial-pooling-multilevel-shrinkage.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Does not justify pooling groups that belong to fundamentally distinct, non-exchangeable populations without group-level predictors.", "source_sha256": "4e9c406750e1bbd2607bfc39b120a5fc4f3095b2dae0f42cc5e978a03afa656f"}, "challenge": "A manager objects that shrinking a small clinic's 100% score is unfair; out-of-sample validation shows unpooled raw rates have much higher squared error on future patients.", "transfer": {"scenario": "A retail chain ranks 200 stores by return rate. A pop-up kiosk with 4 sales has a 0% return rate, while a flagship store with 4,000 sales has 3%.", "question": "Which estimate is more trustworthy, and how should the kiosk's rate be estimated?"}, "rubric": {"strong": "Explains that 4 sales has high small-sample noise and uses partial pooling proportional to sample size and between-store variance to shrink the kiosk toward the chain average.", "partial": "Notes 4 sales is too small to trust without proposing adaptive blending toward the population distribution.", "misconception": "Awards the kiosk best store based on its raw 0% rate."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:regularizing-priors-vs-overfitting", "kind": "domain_synthesis", "domain_id": "statistical-rethinking-2026-concepts-research", "title": "Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise", "question_and_purpose": "Why does a curve that passes through every single past data point usually predict the future poorly?", "prior_understanding": "unknown", "everyday_words": ["wiggle", "past", "future", "skeptical", "noise"], "layer_1_plain_answer": "Every dataset mixes real patterns with random noise. A wildly flexible curve can wiggle through every past point by memorizing that noise, which ruins its future guesses. Starting with a skeptical belief favors modest slopes, though making it too tight can flatten a huge real effect when data is scarce.", "why_ladder": {"what_changed": "Regularizing priors center starting plausibility around modest slopes instead of flat infinite ranges, checked by out-of-sample predictive error.", "why_it_helps": "Skeptical priors demand strong data evidence before accepting extreme slopes, stopping flexible curves from bending around random noise in the training sample.", "why_that_matters": "In-sample fit always improves when you add extra terms, so without regularization and out-of-sample checks a model learns noise that hurts future predictions.", "fundamental_limit": "sample_support", "simple_picture": "Holding a flexible wire with gentle spring tension so it follows the real curve of nails without kinking wildly around every stray wobble.", "disproof_test": "When the true slope is large and the skeptical prior is far narrower than the signal on tiny samples, out-of-sample error rises from underfitting."}, "familiar_situation": {"example": "Ignoring one abnormally cold Tuesday when packing for a week-long trip instead of rewriting your entire seasonal wardrobe around it.", "what_analogy_does_not_preserve": "Packing is a single human judgment call, whereas regularizing priors mathematically damp every slope continuously and automatically yield to strong data."}, "concepts": [{"word": "wiggle", "meaning": "Extra bends in a curve that chase random fluctuations."}, {"word": "past", "meaning": "The training sample already observed."}, {"word": "future", "meaning": "Fresh unseen observations the model must predict."}, {"word": "skeptical", "meaning": "Starting with low plausibility for extreme slopes until data proves otherwise."}, {"word": "noise", "meaning": "Random variation in a sample that will not repeat in new data."}], "relationships": ["Adding free curve terms lowers past training error even while raising future prediction error.", "Skeptical starting beliefs damp noise-driven wiggles and reduce out-of-sample error."], "mechanism": ["Place a narrow starting distribution centered near zero on slope parameters.", "Penalize extreme slopes unless strong sample evidence overrides the prior.", "Score the fitted model on held-out observations rather than training fit."], "boundary": "Regularization improves predictive accuracy, not causal identification; a well-regularized model can still estimate a biased causal effect if the DAG is wrong.", "precise_terms": [{"term": "Regularizing prior", "plain_anchor": "a skeptical starting belief centered near zero that damps extreme noise-driven slopes"}, {"term": "Out-of-sample deviance (PSIS/WAIC)", "plain_anchor": "a score measuring how well a model predicts fresh unseen future points"}], "evidence": {"source": "research/deep-surveys/regularizing-priors-vs-overfitting.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Does not establish causal validity; out-of-sample predictive criteria can prefer confounded models that predict well.", "source_sha256": "9808b862bcc6b695fcb3e642c118b564156f3095b2dae0f42cc5e978a03afa656f"}, "challenge": "A developer points to 99% training accuracy as proof of readiness; leave-one-out cross-validation reveals wildly oscillating predictions on held-out points.", "transfer": {"scenario": "A startup fits a 12-feature pricing formula to 18 past deals and gets 99% past accuracy, then loses money on the next 10 deals.", "question": "What caused the failure on new deals, and what guard fixes it?"}, "rubric": {"strong": "Identifies noise memorization from small sample support relative to 12 free slopes, and recommends skeptical regularizing priors plus out-of-sample validation.", "partial": "Says 12 features is too many without linking to out-of-sample error or regularizing priors.", "misconception": "Uses the 99% past accuracy as proof that the pricing formula is ready for deployment."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": []};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const rev = p.revision_data || {};
+    const id = p.id || p.title || String(idx);
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "14px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc(wl.fundamental_limit || "limit")}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Everyday Words &amp; 5-Rung Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        <p><strong>Puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        <ol class="ladder">
+          <li><b>1 · What changed</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why it helps</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why that matters</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · Simple picture</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · Disproof test</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <p><strong>Familiar analogy:</strong> ${esc(fam.example || "")}</p>
+        <p><strong>Where the analogy breaks:</strong> ${esc(fam.what_analogy_does_not_preserve || "")}</p>
+        <p><strong>Transfer scenario:</strong> ${esc(tr.scenario || "")}<br><em>${esc(tr.question || "")}</em></p>
+        <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+          <div class="rubric">
+            <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+            <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+            <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="meta">Self-grade:</span>
+            <button type="button" class="pill" data-grade="strong">Strong</button>
+            <button type="button" class="pill" data-grade="partial">Partial</button>
+            <button type="button" class="pill" data-grade="review">Review again</button>
+          </div>
+        </details>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p><strong>Precise terms:</strong> ${esc(JSON.stringify(p.precise_terms || []))}</p>
+        <p class="meta"><strong>Claims allowed:</strong> ${esc(rev.claims_allowed === true ? "true" : "false")}</p>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const metrics = Object.entries(lab.metrics || {}).slice(0, 6).map(([k, v]) =>
+      `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b></div>`).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc(lab.fundamental_limit || "lab")}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta">${esc(lab.lab_id || "")}</div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>

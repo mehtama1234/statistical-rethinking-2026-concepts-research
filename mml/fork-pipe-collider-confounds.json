@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:fork-pipe-collider-confounds",
+  "kind": "domain_synthesis",
+  "domain_id": "statistical-rethinking-2026-concepts-research",
+  "title": "Why Controlling for a Shared Effect Invents Fake Correlation Out of Thin Air",
+  "question_and_purpose": "Why can adding an extra control column to your study actually make your answer worse instead of better?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "cause",
+    "effect",
+    "filter",
+    "link",
+    "fake"
+  ],
+  "layer_1_plain_answer": "When two separate causes both feed into one shared effect, using a filter on that effect creates a fake link between them. Knowing the shared effect happened and one cause was weak forces the other cause to be strong. If the third column is a shared cause instead, leaving it out causes bias and adding it fixes the link.",
+  "why_ladder": {
+    "what_changed": "Causal arrow mapping separates forks (shared causes that must be controlled) and pipes (middle steps) from colliders (shared effects that must stay uncontrolled).",
+    "why_it_helps": "Conditioning on a collider opens an artificial information path between two independent causes, so leaving colliders out of the model stops manufactured bias.",
+    "why_that_matters": "Observational data alone cannot tell a fork from a collider because both produce identical raw associations until you state causal direction.",
+    "fundamental_limit": "information",
+    "simple_picture": "If both talent and luck help someone get cast in a movie, looking only at hired actors makes talent and luck look negatively linked even when they are unrelated in the public.",
+    "disproof_test": "Randomize one cause directly without filtering on the downstream outcome; the fake negative link between the two independent causes vanishes."
+  },
+  "familiar_situation": {
+    "example": "Among cars that will not start, a dead battery and an empty gas tank look negatively related even though battery age and fuel level are independent on the road.",
+    "what_analogy_does_not_preserve": "A mechanic can open the hood to test battery and fuel directly, whereas observational tables often hide which column is a cause and which is an effect."
+  },
+  "concepts": [
+    {
+      "word": "cause",
+      "meaning": "An input that pushes another quantity to change."
+    },
+    {
+      "word": "effect",
+      "meaning": "An outcome shaped by one or more upstream causes."
+    },
+    {
+      "word": "filter",
+      "meaning": "Restricting a sample or holding a column fixed during analysis."
+    },
+    {
+      "word": "link",
+      "meaning": "A statistical pattern where two columns move together."
+    },
+    {
+      "word": "fake",
+      "meaning": "A pattern manufactured by the filter rather than real causal influence."
+    }
+  ],
+  "relationships": [
+    "Two independent causes both raise the chance of a shared effect.",
+    "Filtering on the shared effect forces a negative link between the two causes."
+  ],
+  "mechanism": [
+    "Two separate causes act independently in the full population.",
+    "Both causes feed into one shared downstream effect.",
+    "Conditioning on that shared effect makes knowing one cause informative about the other."
+  ],
+  "boundary": "Applies when the controlled variable is a shared effect (collider) or its descendant; fails if the variable is a shared cause (fork), where omitting it leaves backdoor bias open.",
+  "precise_terms": [
+    {
+      "term": "Collider bias",
+      "plain_anchor": "a fake link created by using a filter on a shared effect of two causes"
+    },
+    {
+      "term": "Directed Acyclic Graph (DAG)",
+      "plain_anchor": "a causal arrow map stating which column is a cause and which is an effect"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/fork-pipe-collider-confounds.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not prove that any specific observational DAG is complete or free of unmeasured shared causes.",
+    "source_sha256": "623c64750c6d0932d101628a6bcf47887c1dbe294c50216d87deb8cdd0df2c8e"
+  },
+  "challenge": "A colleague insists adding every available column to a regression is always safer; drawing the causal arrow map and simulating a collider checks whether that extra column opens a fake path.",
+  "transfer": {
+    "scenario": "A hospital studies whether a vitamin prevents infection using only hospitalized patients, and finds a negative link between vitamin use and an unrelated genetic trait.",
+    "question": "Why did that negative link appear, and what guard removes it?"
+  },
+  "rubric": {
+    "strong": "Identifies hospitalization as a shared effect (collider) of severe illness and other factors, and explains that analyzing the full population without filtering on hospitalization removes the fake link.",
+    "partial": "Calls it selection bias without explaining why filtering on a shared effect turns independent causes into correlated ones.",
+    "misconception": "Assumes adding more control columns or restricting to hospitalized cases always improves causal accuracy."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
