@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generative Causal Models Beat Blind Curve Fitting — Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); height: 100%;
+  }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono); color: var(--espresso);
+    padding: 0 6px; min-width: 68px; text-align: center;
+  }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 10%; transition: width 180ms ease; }
+  .stage {
+    padding: 68px 24px 24px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 620px;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--copper); margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.7rem, 2.7vw, 2.3rem); }
+  .slide h2 { font-size: clamp(1.3rem, 2.0vw, 1.7rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px;
+    border-radius: 999px; border: 1.5px solid var(--teal);
+    background: var(--teal-soft); color: var(--muted); white-space: nowrap;
+  }
+  .limit-pill--copper { border-color: var(--copper); background: var(--accent-soft); color: var(--copper); }
+  .limit-pill--umber { border-color: var(--umber); background: var(--umber-soft); color: var(--umber); }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; flex: 1; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 { margin: 0 0 6px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.15rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.teal { color: var(--muted); }
+  .kpi strong.copper { color: var(--copper); }
+  .visual-box {
+    background: var(--surface-alt); border: 1.5px solid var(--line-strong);
+    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%; height: auto; display: block; background: #fbf8f2;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .callout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--ink); }
+  .cnum {
+    flex: 0 0 20px; height: 20px; border-radius: 999px; background: var(--espresso);
+    color: var(--bg); font: 700 11px/20px var(--font-mono); text-align: center;
+  }
+  .cnum--teal { background: var(--teal); }
+  .cnum--copper { background: var(--accent); }
+  .xr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .xr-card { background: var(--bg); border: 1px solid var(--line-strong); border-top: 3.5px solid var(--teal); border-radius: 8px; padding: 12px 14px; }
+  .xr-card.copper { border-top-color: var(--accent); }
+  .xr-card.umber { border-top-color: var(--umber); }
+  .xr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .xr-top code { font: 700 11.5px/1.2 var(--font-mono); color: var(--espresso); background: var(--surface-alt); padding: 3px 6px; border-radius: 4px; }
+  .xr-count { font: 700 12px/1 var(--font-mono); color: var(--copper); }
+  .xr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .xr-bar > span { display: block; height: 100%; background: var(--accent); }
+  .slide-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono); color: var(--muted);
+  }
+  .overview-overlay {
+    display: none; position: fixed; inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card {
+    background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px;
+    padding: 12px 14px; cursor: pointer; text-align: left;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--copper); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer {
+    display: none; position: fixed; left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg);
+    border-radius: 10px; padding: 14px 18px; z-index: 45; box-shadow: 0 10px 30px rgba(33,26,22,0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .xr-grid { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69;
+      min-height: 6.7in; max-width: none; margin: 0;
+      break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .sd-ico { flex-shrink: 0; vertical-align: middle; }
+  h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Statistical Rethinking 2026 · Executive Deck</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Study Cards</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 5</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="All Frames Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Speaker Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+  <section class="slide active" data-title="Causal &amp; Generative Guards Against False Certainty" data-notes="Open with the two fundamental limits (information and sample_support) across all 6 labs.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Statistical Rethinking 2026</p>
+        <h1>Generative Causal Models Beat <em>Blind Curve Fitting</em> Across Every Stage</h1>
+        <p class="dek">Running regressions without modeling causal direction, sensor noise, group structure, and missingness turns noise into confident mistakes.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">6 Topics · 6 Labs</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Two Fundamental Limits Governing Data Analysis</h3>
+          <ul>
+            <li><strong><code>information</code> (<code>lab01</code>, <code>lab05</code>):</strong> Colliders invent <strong>-0.6649</strong> links; sensor noise flattens slopes to <strong>0.1646</strong>.</li>
+            <li><strong><code>sample_support</code> (<code>lab02</code>–<code>lab04</code>, <code>lab06</code>):</strong> Partial pooling cuts MSE <strong>2.969x</strong>; regularizing priors cut test MSE <strong>3.5x</strong>; MNAR modeling restores <strong>0.5487</strong>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Collider Bias</span><strong class="copper">-0.6649</strong></div>
+          <div class="kpi"><span>Partial Pool MSE</span><strong class="teal">2.969x lower</strong></div>
+          <div class="kpi"><span>Reg Prior Test</span><strong class="teal">3.5x lower</strong></div>
+          <div class="kpi"><span>Sensor Recovery</span><strong class="teal">0.7946 / 0.80</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Causal &amp; Generative Guards Against False Certainty">
+<rect x="0" y="0" width="540" height="285" fill="#fbf8f2"/>
+<text x="270" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Causal &amp; Generative Guards Against False Certainty</text>
+<g><polygon points="100,66 230,100 230,118 100,84" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,100 360,66 360,84 230,118" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,32 360,66 230,100 100,66" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Fork vs. Collider</text><text x="230" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Collider turns +0.025 into -0.665</text></g>
+<line x1="362" y1="66" x2="383" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="66" r="10" fill="#9b4019"/>
+<text x="395" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="100,111 230,145 230,163 100,129" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,145 360,111 360,129 230,163" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,77 360,111 230,145 100,111" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Sensor &amp; Missingness</text><text x="230" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Fixes 0.165 -&gt; 0.795 &amp; MNAR 0.549</text></g>
+<line x1="362" y1="111" x2="383" y2="111" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="111" r="10" fill="#9b4019"/>
+<text x="395" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="100,156 230,190 230,208 100,174" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,190 360,156 360,174 230,208" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,122 360,156 230,190 100,156" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="230" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Partial Pooling</text><text x="230" y="167" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">48-group MSE cut 2.969x</text></g>
+<line x1="362" y1="156" x2="383" y2="156" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="156" r="10" fill="#3a2e26"/>
+<text x="395" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+<g><polygon points="100,201 230,235 230,253 100,219" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,235 360,201 360,219 230,253" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,167 360,201 230,235 100,201" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Skeptical Priors</text><text x="230" y="212" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Degree-5 test MSE cut 3.5x</text></g>
+<line x1="362" y1="201" x2="383" y2="201" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="201" r="10" fill="#9b4019"/>
+<text x="395" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">4</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Draw causal graphs before controlling: forks block bias, colliders create it.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Model sensor variance and MNAR missingness instead of adding more raw rows.</span></li>
+          <li><span class="cnum cnum--copper">3</span><span>Use partial pooling and skeptical priors to curb small-sample noise.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Statistical Rethinking 2026 · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Conditioning on a Collider Manufactures Spurious Links; Forks Remove Them" data-notes="Why You Must Draw the Causal Graph Before Adding Controls:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Topic 01 · information</p>
+        <h2>Conditioning on a Collider Manufactures Spurious Links; Forks Remove Them</h2>
+        <p class="dek">Observational correlations cannot tell a shared cause (fork) apart from a shared effect (collider). Conditioning on a fork removes a false backdoor link, whereas conditioning on a collider manufactures a false correlation between independent causes.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Generative Mechanism &amp; Evidence</h3>
+          <ul>
+            <li>Observational correlations cannot tell a shared cause (fork) apart from a shared effect (collider). Conditioning on a fork removes a false backdoor link, whereas conditioning on a collider manufactures a false correlation between independent causes.</li>
+            <li>In <code>lab01_fork_pipe_collider_confounds.py</code> across <code>4,000</code> samples, selecting the top <code>10%</code> on a collider turns independent causes (<code>r = +0.0252</code>) into a spurious negative correlation (<code>r = -0.6649</code>). Conditioning on a fork (<code>Z = 1</code>) drops raw correlation from <code>+0.6549</code> to <code>+0.0444</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Collider selection bias (top 10%)</span><strong class="copper">+0.025-&gt;-0.665</strong></div>
+          <div class="kpi"><span>Fork control removes backdoor</span><strong class="teal">+0.655-&gt;+0.044</strong></div>
+          <div class="kpi"><span>Simulated causal samples</span><strong class="copper">4,000</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Effect of Conditioning on a Shared Cause vs. Shared Effect">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Effect of Conditioning on a Shared Cause vs. Shared Effect</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Collider Conditioning (X -&gt; Z &lt;- Y)</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Fork Conditioning (X &lt;- Z -&gt; Y)</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Raw r = +0.0252</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Independent causes</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Top 10% Z: -0.6649</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Spurious negative link</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Raw r = +0.6549</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Confounded by Z</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Control Z=1: +0.0444</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Backdoor blocked</text></g>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Collider Trap (-0.6649): Conditioning on a shared effect creates strong bias between independent causes.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Fork Control (+0.0444): Conditioning on a shared cause eliminates the spurious +0.6549 link.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Statistical Rethinking 2026 · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>2 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Sensor Error Flattens Slopes Even at n = 2,000 Until Modeled Explicitly" data-notes="Why More Data Rows Cannot Cure Measurement Attenuation:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Topic 02 · information</p>
+        <h2>Sensor Error Flattens Slopes Even at n = 2,000 Until Modeled Explicitly</h2>
+        <p class="dek">Random error in an observed predictor smears high and low values together, flattening naive regression slopes toward zero. Adding more rows does not undo this attenuation because every new row suffers the same smearing.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Generative Mechanism &amp; Evidence</h3>
+          <ul>
+            <li>Random error in an observed predictor smears high and low values together, flattening naive regression slopes toward zero. Adding more rows does not undo this attenuation because every new row suffers the same smearing.</li>
+            <li>In <code>lab05_measurement_error_attenuation.py</code> (<code>n = 2,000</code>, <code>beta_true = 0.8</code>), naive regression drops to <code>0.4034</code> at <code>sigma_err = 1.0</code>, <code>0.2397</code> at <code>1.5</code>, and <code>0.1646</code> at <code>2.0</code>. Modeling the true latent variable alongside known sensor variance recovers <code>0.7946</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>True causal slope (beta_true)</span><strong class="copper">0.800</strong></div>
+          <div class="kpi"><span>Naive slope at sigma_err = 2.0</span><strong class="copper">0.1646</strong></div>
+          <div class="kpi"><span>Error-modeled slope recovery</span><strong class="teal">0.7946</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estimated Slope vs. Predictor Sensor Noise (beta_true = 0.8, n = 2,000)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Estimated Slope vs. Predictor Sensor Noise (beta_true = 0.8, n = 2,000)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Sensor Error (sigma_err)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Estimated Slope</text>
+<polyline points="62.0,46.0 339.0,149.6 477.5,192.4 616.0,212.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="46.0" r="3.5" fill="#9b4019"/>
+<circle cx="339.0" cy="149.6" r="3.5" fill="#9b4019"/>
+<circle cx="477.5" cy="192.4" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="212.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">Naive Regression</text>
+<polyline points="62.0,46.0 339.0,46.5 477.5,47.0 616.0,47.4" fill="none" stroke="#54493f" stroke-width="2.4"/>
+<circle cx="62.0" cy="46.0" r="3.5" fill="#54493f"/>
+<circle cx="339.0" cy="46.5" r="3.5" fill="#54493f"/>
+<circle cx="477.5" cy="47.0" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="47.4" r="3.5" fill="#54493f"/>
+<text x="610.0" y="41.4" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">Modeled Sensor Error</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Naive Collapse (0.1646): At sigma_err=2.0, naive regression loses nearly 80% of the true 0.8 slope.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Latent Recovery (0.7946): Modeling sensor variance restores the unattenuated relationship.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Statistical Rethinking 2026 · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>3 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Sequential Updating &amp; Partial Pooling Beat Isolated Groups 2.969x" data-notes="Borrowing Strength Across Groups Without Erasing Differences:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Topic 03 · sample_support</p>
+        <h2>Sequential Updating & Partial Pooling Beat Isolated Groups 2.969x</h2>
+        <p class="dek">Counting all consistent paths sequentially (lab02_garden_of_forking_data_updating.py) narrows the 90% plausible range from 0.51 after 3 tosses to 0.28 after 30 tosses—while a zero prior at true_p = 0.7 stays stuck at 0.0 forever.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Generative Mechanism &amp; Evidence</h3>
+          <ul>
+            <li>Counting all consistent paths sequentially (<code>lab02_garden_of_forking_data_updating.py</code>) narrows the 90% plausible range from <code>0.51</code> after <code>3</code> tosses to <code>0.28</code> after <code>30</code> tosses—while a zero prior at <code>true_p = 0.7</code> stays stuck at <code>0.0</code> forever.</li>
+            <li>Across groups (<code>lab03_partial_pooling_multilevel_shrinkage.py</code>, <code>48</code> groups), learning between-group spread <code>sigma</code> jointly cuts MSE from <code>0.02609</code> (no pooling) and <code>0.0122</code> (complete pooling) to <code>0.00879</code> (<code>2.969x</code> lower than no pooling), shrinking small-group (<code>n = 5</code>) range from <code>1.0</code> to <code>0.3846</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>90% plausible width (3 -&gt; 30 tosses)</span><strong class="copper">0.51-&gt;0.28</strong></div>
+          <div class="kpi"><span>Partial-pooling MSE (48 groups)</span><strong class="teal">0.00879</strong></div>
+          <div class="kpi"><span>MSE reduction vs. no pooling</span><strong class="teal">2.969x</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="48-Group Estimation MSE (Lower Is Better)">
+<rect x="0" y="0" width="760" height="206" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">48-Group Estimation MSE (Lower Is Better)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab03_partial_pooling_multilevel_shrinkage</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Partial Pooling (Multilevel)</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="118.7" height="24" rx="4" fill="#9b4019"/>
+<text x="346.7" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">0.00879 (2.969x better)  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Complete Pooling (Flat)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="164.7" height="24" rx="4" fill="#8f7d69"/>
+<text x="392.7" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0.01220</text>
+<text x="208" y="158" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">No Pooling (Isolated)</text>
+<rect x="220" y="142" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="142" width="352.2" height="24" rx="4" fill="#8f7d69"/>
+<text x="580.2" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0.02609  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>2.969x Lower MSE: Partial pooling outperforms both isolated groups and flat pooling.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>Zero-Prior Trap: Assigning 0 prior plausibility locks out true values regardless of sample size.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Statistical Rethinking 2026 · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>4 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Skeptical Priors Curb Noise Memorization 3.5x; Missingness Models Fix MNAR Bias" data-notes="Preventing Both Noise Memorization and Selection Bias:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Topic 04 · sample_support</p>
+        <h2>Skeptical Priors Curb Noise Memorization 3.5x; Missingness Models Fix MNAR Bias</h2>
+        <p class="dek">Flexible degree-5 curves with flat priors chase training noise (n_train = 20): in lab04, a flat prior gets 0.1747 training MSE but explodes to 0.8591 test MSE, whereas a regularizing prior (b ~ dnorm(0, 0.1)) gets 0.198 training MSE and 0.2454 test MSE (3.5x lower).</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Generative Mechanism &amp; Evidence</h3>
+          <ul>
+            <li>Flexible degree-5 curves with flat priors chase training noise (<code>n_train = 20</code>): in <code>lab04</code>, a flat prior gets <code>0.1747</code> training MSE but explodes to <code>0.8591</code> test MSE, whereas a regularizing prior (<code>b ~ dnorm(0, 0.1)</code>) gets <code>0.198</code> training MSE and <code>0.2454</code> test MSE (<code>3.5x</code> lower).</li>
+            <li>Deleting incomplete rows biases estimates whenever missingness depends on the outcome (MNAR). In <code>lab06</code> (<code>n = 1,500</code>, <code>true_slope = 0.6</code>, MNAR <code>p = 0.9</code>), complete-case deletion flattens the slope to <code>0.427</code> (intercept <code>0.3001</code>), while modeling missingness restores <code>0.5487</code> slope and <code>0.0273</code> intercept.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Degree-5 test MSE (3.5x drop)</span><strong class="teal">0.859-&gt;0.245</strong></div>
+          <div class="kpi"><span>Complete-case MNAR slope (true 0.6)</span><strong class="copper">0.427</strong></div>
+          <div class="kpi"><span>Modeled-missingness slope</span><strong class="teal">0.5487</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Out-of-Sample Test MSE on Degree-5 Curve (n_train = 20, n_test = 200)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Out-of-Sample Test MSE on Degree-5 Curve (n_train = 20, n_test = 200)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab04_regularizing_priors_vs_overfitting</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Regularizing Prior (b~N(0,0.1))</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="104.6" height="24" rx="4" fill="#9b4019"/>
+<text x="332.6" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">0.2454 test MSE (3.5x lower)  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Flat Prior (Chases Noise)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="366.2" height="24" rx="4" fill="#8f7d69"/>
+<text x="594.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0.8591 test MSE  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>3.5x Lower Test Error: Skeptical priors trade tiny training fit (0.198 vs 0.175) for 3.5x better generalization.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Generative Imputation: Modeling MNAR missingness restores slope 0.5487 vs. 0.427 complete-case bias.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Statistical Rethinking 2026 · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>5 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="All frames grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '…' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(total - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else { goTo(0); }
+})();
+</script>
+</body>
+</html>
