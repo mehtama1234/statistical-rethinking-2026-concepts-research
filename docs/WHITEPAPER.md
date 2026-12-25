@@ -2,7 +2,7 @@
 
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
-- **Scope:** Canonical synthesis of 6 deep surveys in `research/deep-surveys/` and 6 deterministic verification labs in `labs/` (`data/exports/lab-verification-results.json`).
+- **Scope:** Canonical synthesis of deep-survey notes in `research/deep-surveys/` and deterministic verification experiments in `labs/` (`data/exports/lab-verification-results.json`).
 
 **Why do standard statistical routines so often produce confident, wrong answers even when given clean code and large tables of numbers?**
 
