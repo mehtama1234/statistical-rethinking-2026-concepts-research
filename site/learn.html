@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>statistical-rethinking-2026-concepts-research — Signal-Desk Active Learning Workbench</title>
+<title>Statistical Rethinking 2026 — Active Learning Workbench</title>
 <style>
   :root {
     --page: #faf7f2; --paper: #fbf8f2; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
@@ -89,7 +89,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">statistical-rethinking-2026-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="brand">Statistical Rethinking 2026<small>First-Principles Active Learning Workbench</small></div>
   <div class="themes" role="group" aria-label="Color theme">
     <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
     <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
@@ -99,8 +99,8 @@
 <main class="wrap">
   <section class="panel panel--accent">
     <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
-    <h1>statistical-rethinking-2026-concepts-research — Active Learning Workbench</h1>
-    <div class="meta" id="summary-line">6 validated MML packets · 0 Zero-GPU labs · Press / to search</div>
+    <h1>Statistical Rethinking 2026 — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">Interactive plain-language practice · Press / to search</div>
     <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
   </section>
   <section class="panel">
@@ -111,7 +111,7 @@
   </section>
   <div id="app"></div>
   <section class="panel" id="labs-section" style="display:none">
-    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <p class="eyebrow">Deterministic Python experiments</p>
     <h2>Verified Simulation Results</h2>
     <div class="labs-grid" id="labs-grid"></div>
   </section>
@@ -152,7 +152,7 @@ function updateMasteryUI() {
   const graded = Object.keys(mastery).length;
   document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
   document.getElementById("summary-line").textContent =
-    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+    `Self-check progress: ${strong} strong / ${graded} graded · ${DATA.packets.length} concepts`;
 }
 
 function renderLimitPills() {

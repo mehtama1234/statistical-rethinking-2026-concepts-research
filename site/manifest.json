@@ -1,14 +1,24 @@
 {
   "files": {
-    "earlier-index.html": "6dfea810cb8e0e1b0bd9f36846f3759bff5a79c04f57adbaa2e2cac86f8857b6",
-    "earlier-sources.html": "42c2f5b69dc0950d76c91b193b5af49860c2fe7c79ca3d3f447c713a7e3fb19c",
-    "experiments.html": "364f38e110dc01ff471d84542f6991fe7396f1d928e1d8d5e4e21c549f30d7d4",
-    "packet-fork-pipe-collider-confounds.html": "395f91960c3614bcda8d6105039cfb6044871d10c334ef863319a4bbfbe3a0d2",
-    "packet-garden-of-forking-data-updating.html": "b18cb3bad23844952b2341be37a4910f0a44739716dbbb5ab9d75b55c5f08648",
-    "packet-measurement-error-attenuation.html": "ffe32a487b73b782874d66118e808f50708178d3acf0dc6f11cff6bb308f607d",
-    "packet-missing-data-generative-imputation.html": "4114b3018ab9984e261a16dbc87c4a31da30e4ff4ef1b84c0bdbb2860c297eb8",
-    "packet-partial-pooling-multilevel-shrinkage.html": "4cb08e38cd8bce4a4e57f39a4c382cc2aa2dcd6cc298c3b153c6683a0e355ab9",
-    "packet-regularizing-priors-vs-overfitting.html": "e34e3f2f60d106c2e07cd05eb53e513f0fcce90e3b3550bae2fff34d0791ff9d",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
+    "earlier-index.html": "11df145097fd91ce4035bbc660e64a30a480cb39840cf8a7daa27795bc6c5b73",
+    "earlier-sources.html": "0385aca682268fb76067bfcf2bdc1f2d74d1311e2728a71372a73295fe195b27",
+    "experiments.html": "4a3dfa2ac346049cbf6ca955616d8a7a1753f9774295d22e3c4d97e80d26cb2d",
+    "index.html": "5bf6f813b1e52d9779a5320c6f4f57176761040e01fe645872b0db59c0c60f68",
+    "learn.html": "e1042d2acc120b28c2ed45914d8c1e3a56347a8cb1e4c2078826a70a3cdc45f6",
+    "packet-fork-pipe-collider-confounds.html": "8269ae37ae893ea5a156ca53c2006a9d4510beaf8fac3e1722f5ccb8c014de2a",
+    "packet-garden-of-forking-data-updating.html": "c4d8c586de7c613f36faa54094882d87b27c4e29016dc9250f265d8d564b34d8",
+    "packet-measurement-error-attenuation.html": "5794a0eca29d07d3a3a42abd2b941ee1131a3dbbd59fd1f529dde5e276966d0e",
+    "packet-missing-data-generative-imputation.html": "de41fcb972c2ebc9583f4d8c6e582105afce3c4fb3227ff156e54a82daf51e9e",
+    "packet-partial-pooling-multilevel-shrinkage.html": "860b38822493dbc2be2a48b87082a59ea5c29c65447f99dde7698b9636883492",
+    "packet-regularizing-priors-vs-overfitting.html": "682c5bce7b5d250bd30d8dc11dba9e0e1dd46a18d7f3683d66343a085322389b",
+    "reader.css": "fdba59f5e62350ceea0e86e1e8ba8f24c681e04fae250b33034db669bc95c710",
+    "site.json": "409bc9c042fbb84ca46b2613e72c73ac4b33d16323c04fb75e0cce36a0ac2064",
+    "sources.html": "fb257fb6475f3e6008fff0ce26d4f8db0b3cc79721d064fff0265d66e7afaa09",
+    "unit-1.html": "da00d7b9428a3058f88f063ae97daa401fa0721c11ece49cf63ec4c029a340e3",
+    "unit-2.html": "dc2d7abc32de671ef1a76ab123c435f8f6110569f1e707f4325ae14f83797f49",
+    "unit-3.html": "2b534ec4923d83726133429c9f4931c9885a90b1b22d9a6776ad98a6d5be1084",
+    "unit-4.html": "472d156de909457bb89216f9f601b98bb09690b306cc2972e97ff4fcf2a90937",
+    "unit-5.html": "aa4b019bf2368d5c35f724f87ec2dc3f35afeff4632fbda640dc944ab4561a9d",
+    "unit-6.html": "ba30e32d9cec74b250171bae5a20b1d3a3d986510ac94bccfe71f833df757edb"
   }
 }
